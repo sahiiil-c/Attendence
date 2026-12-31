@@ -1,0 +1,66 @@
+*{box-sizing:border-box}body{margin:0;font:14px Segoe UI,Arial,sans-serif;background:#e6e6e6;color:#222;height:100vh;display:flex;flex-direction:column}
+.navbar{background:#217346;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:48px;flex:none}
+.brand{font-weight:600;font-size:17px}.navbtn{background:transparent;border:1px solid #fff8;color:#fff;padding:7px 16px;margin-left:6px;border-radius:3px;cursor:pointer}
+.navbtn.active{background:#fff;color:#217346;font-weight:600}
+main{flex:1;overflow:auto;padding:14px}[hidden]{display:none!important}
+.card{background:#fff;border:1px solid #c8c8c8;padding:18px;max-width:380px;margin:18px auto;border-radius:4px}.card.wide{max-width:none;margin:0 0 12px}
+.card label{display:block;margin:8px 0;font-size:13px}.card input{display:block;width:100%;padding:8px;border:1px solid #bbb;margin-top:3px}
+.formrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.formrow input{width:auto;display:inline-block;margin:0}.inl{margin:0!important}
+.clock{font-size:26px;text-align:center;color:#217346;margin-bottom:6px}.row{display:flex;gap:10px;margin-top:10px}
+.btn{padding:9px 14px;border:1px solid #aaa;background:#f3f3f3;cursor:pointer;border-radius:3px}.btn.small{padding:5px 10px;font-size:12px}
+.btn.green{background:#217346;color:#fff;border-color:#217346}.btn.red{background:#c0392b;color:#fff;border-color:#c0392b}.row .btn{flex:1}
+.msg{margin-top:10px;font-weight:600}.msg.ok{color:#217346}.msg.bad{color:#c0392b}.sub{text-align:center;margin:18px 0 8px}
+.ribbon{background:#f3f3f3;border:1px solid #c8c8c8;display:flex;gap:4px;align-items:center;padding:6px;flex-wrap:wrap}.spacer{flex:1}
+.rtab{border:0;background:transparent;padding:7px 14px;cursor:pointer}.rtab.active{background:#fff;border-bottom:3px solid #217346;font-weight:600}
+.formula{display:flex;background:#fff;border:1px solid #c8c8c8;border-top:0;height:28px;align-items:center;margin-bottom:8px}
+.fx{width:36px;text-align:center;font-style:italic;color:#217346;border-right:1px solid #c8c8c8}#formula{padding-left:10px;font-size:13px}
+.scroll{overflow:auto;background:#fff;border:1px solid #c8c8c8}.sheetscroll{max-height:calc(100vh - 270px)}
+table.grid{border-collapse:collapse;font-size:13px;min-width:100%}
+.grid th,.grid td{border:1px solid #d4d4d4;padding:4px 7px;text-align:center;white-space:nowrap;min-width:30px}
+.grid th{background:#f1f1f1;font-weight:600;position:sticky;top:0;z-index:2}
+.grid td.rn,.grid th.rn{background:#f1f1f1;color:#666;position:sticky;left:0;z-index:3;min-width:34px}
+.grid td.left{text-align:left}.grid th.hol{background:#d9d9d9;color:#a00}
+.c-P{background:#c6efce;color:#006100}.c-H{background:#ffeb9c;color:#7f6000}.c-A{background:#ffc7ce;color:#9c0006}
+.c-OT{background:#bdd7ee;color:#1f4e79;font-weight:700}.c-HOT{background:#ddebf7;color:#1f4e79;font-weight:700;font-style:italic}.c-HOL{background:#e4e4e4;color:#888}.c-IN{background:#e2f0d9;color:#385723}
+td.sel{outline:2px solid #217346;outline-offset:-2px}td.otok{box-shadow:inset 0 0 0 2px #5b9bd5}td[data-i]{cursor:cell}
+.bottom{flex:none;background:#f3f3f3;border-top:1px solid #c8c8c8}.sheettabs{display:flex;overflow-x:auto;background:#e9e9e9;padding:0 6px}
+.stab{border:0;border-right:1px solid #bbb;background:#e9e9e9;padding:7px 16px;cursor:pointer;white-space:nowrap}
+.stab.active{background:#fff;color:#217346;font-weight:700;border-bottom:3px solid #217346}
+.statusbar{background:#217346;color:#fff;display:flex;gap:24px;padding:3px 12px;font-size:12px}.statusbar .right{margin-left:auto}
+.statusbar select{font-size:12px}.otlist label{display:inline-block;margin:6px 14px 0 0}.otlist input{display:inline;width:auto;margin-right:5px}
+.btn.full{width:100%;margin-top:8px}.ribbon b{padding:0 8px}.ribbon .clock{font-size:15px;margin:0 12px;color:#217346}
+.grid th.h2{top:23px}.grid th.hol{background:#d9d9d9;color:#a00}
+.grid td.dc{min-width:64px;padding:3px 4px;line-height:1.25;vertical-align:top}.grid td.dc b{font-size:13px}.tm{font-size:11px;color:#333;margin-top:2px}
+.grid td.sumlbl{text-align:left;font-weight:600;background:#f7f7f7}.grid td.sumval{font-weight:700}.grid tr.sumhead td{background:#217346;color:#fff;font-weight:700;text-align:left}
+.markbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid #c8c8c8;border-bottom:0;padding:8px}
+.markbar select,.markbar input{padding:5px}.markbar .msg{margin:0}
+.legend{display:flex;gap:8px;font-size:12px;background:#fff;border:1px solid #c8c8c8;border-bottom:0;padding:5px 8px;align-items:center}.legend span{padding:2px 8px}
+.stat-ex{color:#1f4e79;font-weight:700}.stat-short{color:#9c0006;font-weight:700}
+.sheetscroll{max-height:calc(100vh - 300px)}
+.c-FILLED{background:#c6efce;color:#006100}.c-MISSING{background:#c0392b;color:#fff;font-weight:700}
+.term{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:6px;font-size:12px}.term span{background:#fff;border:1px solid #c8c8c8;border-radius:3px;padding:4px 9px}.term b{padding:0;color:#217346}
+#wr-frame{display:block;width:100%;height:calc(100vh - 215px);min-height:420px;border:1px solid #c8c8c8;border-top:0;background:#e6e6e6}
+.pw-cur{font-family:Consolas,monospace}.pw-none{color:#777;font-size:12px}
+.c-AX{background:#d9e8f7;color:#1f4e79;font-style:italic}.note{font-size:12px;color:#555;margin:10px 0 0}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:50}
+.modalbox{background:#fff;padding:20px;border-radius:4px;min-width:340px;max-width:92vw;border-top:4px solid #217346}.modalbox h3{margin:0 0 6px}
+.modalbox .btn{display:block}.markbar label{margin:0}td.dc{cursor:cell}
+
+/* DD/MM/YYYY date fields: text input + calendar button */
+.dmy-wrap{display:inline-flex;align-items:center;position:relative;gap:2px;vertical-align:middle}
+.dmy-wrap input.dmy{width:7.6em!important;display:inline-block!important;margin:0!important}
+.dmy-wrap input.dmy.bad{border-color:#c0392b;background:#fff5f5}
+.dmy-wrap .dmy-btn{border:1px solid #bbb;background:#f3f3f3;cursor:pointer;padding:3px 6px;border-radius:3px;font-size:13px;line-height:1.2}
+.dmy-wrap input.dmy-pick{position:absolute!important;left:0;bottom:0;width:1px!important;height:1px!important;opacity:0;pointer-events:none;border:0!important;padding:0!important;margin:0!important}
+
+/* Admin attendance sheet: Intern ID and Name stay fixed while scrolling (left offsets set by pinColumns() in app.js).
+   Separate borders so sticky cells keep their borders and nothing behind them shows through. */
+#sheet-grid{border-collapse:separate;border-spacing:0}
+#sheet-grid th,#sheet-grid td{border-width:0 1px 1px 0}
+#sheet-grid tr>:first-child{border-left-width:1px}
+#sheet-grid tr:first-child>*{border-top-width:1px}
+#sheet-grid .stk1,#sheet-grid .stk2{position:sticky;z-index:3;background:#fff}
+#sheet-grid td.stk2{max-width:240px;overflow:hidden;text-overflow:ellipsis}
+#sheet-grid th.stk1,#sheet-grid th.stk2{z-index:5;background:#f1f1f1}
+#sheet-grid th.rn{z-index:6}
+#sheet-grid .stk2{box-shadow:2px 0 0 #9a9a9a}
