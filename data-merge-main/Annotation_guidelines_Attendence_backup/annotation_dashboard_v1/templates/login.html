@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ 'Create editor account' if setup else 'Editor login' }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth">
+<main class="auth-card">
+  <span class="logo" aria-hidden="true">A</span>
+  <h1>{{ 'Create editor account' if setup else 'Editor login' }}</h1>
+  <p class="sub">{{ 'First time setup: choose the ID and password you will use to edit this dashboard.' if setup else 'Sign in to edit the annotation guide. Interns do not need to log in.' }}</p>
+  {% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="auth-form">
+    <label>Editor ID
+      <input class="field" name="user" required autofocus autocomplete="username">
+    </label>
+    <label>Password
+      <input class="field" type="password" name="password" required autocomplete="{{ 'new-password' if setup else 'current-password' }}">
+    </label>
+    {% if setup %}
+    <label>Confirm password
+      <input class="field" type="password" name="confirm" required autocomplete="new-password">
+    </label>
+    {% endif %}
+    <button class="btn solid wide-btn" type="submit">{{ 'Create account' if setup else 'Sign in' }}</button>
+  </form>
+  <a class="back" href="/">← WorkSuite home</a><br><a class="back" href="/annotation/">&larr; Back to intern page</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance Book</title><link rel="stylesheet" href="/attendance/static/style.css"></head>
+<body>
+<header class="navbar">
+  <div class="brand">&#9638; Attendance Book</div><a href="/" style="color:inherit;text-decoration:none;font-size:13px;margin-left:12px">← WorkSuite Home</a>
+  <nav><button id="btn-intern" class="navbtn active">Intern View</button><button id="btn-admin" class="navbtn">Admin View</button></nav>
+</header>
+
+<main id="main">
+  <!-- INTERN VIEW -->
+  <section id="view-intern">
+    <div class="card" id="i-login">
+      <h2>Intern Login</h2>
+      <label>Intern ID<input id="i-code" autocomplete="off"></label>
+      <label>Password<input id="i-pass" type="password" autocomplete="off"></label>
+      <button class="btn green full" id="i-loginbtn">Login</button><div id="i-lmsg" class="msg"></div>
+    </div>
+    <div id="i-panel" hidden>
+      <div class="ribbon">
+        <b id="i-welcome"></b><span class="clock" id="clock"></span>
+        <button class="btn green small" id="p-in">Punch In</button><button class="btn red small" id="p-out">Punch Out</button>
+        <span class="spacer"></span><button class="btn small" id="i-logout">Logout</button>
+      </div>
+      <div class="formula"><span class="fx">fx</span><span id="p-msg">Use Punch In / Punch Out. Your month sheet is below.</span></div>
+      <div class="scroll sheetscroll"><table class="grid" id="i-grid"></table></div>
+    </div>
+  </section>
+
+  <!-- ADMIN VIEW -->
+  <section id="view-admin" hidden>
+    <div class="card" id="admin-login">
+      <h2>Admin Login</h2>
+      <label>Admin ID<input id="a-user" autocomplete="off"></label>
+      <label>Password<input id="a-pass" type="password" autocomplete="off"></label>
+      <button class="btn green full" id="a-login">Login</button><div id="a-msg" class="msg"></div>
+    </div>
+    <div id="admin-panel" hidden>
+      <div class="ribbon">
+        <button class="rtab active" data-tab="sheet">Attendance Sheet</button>
+        <button class="rtab" data-tab="holidays">Holidays</button>
+        <button class="rtab" data-tab="interns">Interns</button>
+        <span class="spacer"></span>
+        <button class="btn small" id="t-btn" title="Download live / left intern lists">&#128101; Total Interns</button>
+        <button class="btn small" id="x-csv">&#8681; CSV (this month)</button>
+        <button class="btn small" id="x-hrcsv" title="HR format - choose live / left / all interns">&#8681; HR CSV (this month)</button>
+        <button class="btn small" id="x-xlsx">&#8681; XLSX (full year)</button>
+        <button class="btn small" id="a-logout">Logout</button>
+      </div>
+      <div id="tab-sheet">
+        <div class="markbar"><b>Manage attendance (admin):</b>
+          <select id="o-intern"></select><label>Date <input type="date" id="o-date"></label>
+          <label>In <input type="time" id="o-in"></label><label>Out <input type="time" id="o-out"></label>
+          <select id="o-status"><option value="">Use punch times / complete punch-out</option><option value="P">Present</option><option value="A">Absent</option><option value="HOL">Holiday (HOL)</option><option value="H">Half day</option></select>
+          <input id="o-note" placeholder="Reason (optional)" size="18">
+          <button class="btn green small" id="o-save">Save attendance</button><button class="btn small" id="o-clear">Clear override</button><span id="o-msg" class="msg"></span>
+          <small class="note" style="margin:0">Use valid In/Out times to add or complete a punch record, or choose a status to override any date, including future dates and excess-covered days.</small></div>
+        <div class="markbar"><b>Excess present (chosen manually):</b>
+          <select id="x-intern"></select><label>Date <input type="date" id="x-date"></label>
+          <button class="btn green small" id="x-apply">Apply excess</button><button class="btn small" id="x-undo">Undo</button><span id="x-msg" class="msg"></span>
+          <small class="note" style="margin:0">Can be applied to Absent, Half Day, or Holiday cells when sufficient excess balance is available.</small></div>
+        <div class="markbar"><b>Show interns:</b>
+          <select id="f-scope"><option value="live">Live interns</option><option value="left">Removed interns</option><option value="all">All interns</option></select>
+          <small class="note" style="margin:0">Removed interns keep all their working days. The sheet and the normal CSV follow this filter; the HR CSV asks for its own filter.</small></div>
+        <div class="legend"><span class="c-P">P present</span><span class="c-H">H half day</span><span class="c-A">A absent</span><span class="c-HOL">HOL holiday</span><span class="c-OT">OT worked on holiday (+excess)</span><span class="c-AX">AX absent, excess applied</span><span class="c-IN">IN punched in</span><span>* = marked by admin</span></div>
+        <div class="scroll sheetscroll"><table class="grid" id="sheet-grid"></table></div>
+      </div>
+      <div id="tab-holidays" hidden>
+        <div class="card wide"><h3>Mark a holiday</h3><div class="formrow">
+          <input type="date" id="h-date"><input id="h-name" placeholder="Festival / holiday name"><button class="btn green" id="h-add">Mark as holiday</button></div>
+          <div id="h-msg" class="msg"></div>
+          <p class="note">Sundays are holidays automatically. Interns can still punch in and out on holidays; every holiday worked becomes excess present, which later covers that intern's absences (this month or any future month).</p></div>
+        <div class="scroll"><table class="grid" id="hol-grid"></table></div>
+      </div>
+      <div id="tab-interns" hidden>
+        <div class="card wide"><h3>Add intern — HR / Certificate Details</h3><div class="formrow">
+          <input id="n-code" placeholder="Intern ID *" required><input id="n-name" placeholder="Full name as per certificate *" required>
+          <input id="n-pass" type="password" placeholder="Initial password *" required>
+          <input id="n-personal" placeholder="Personal contact number"><input id="n-family" placeholder="Family contact number">
+          <input id="n-email" type="email" placeholder="Email ID">
+          <label class="inl">Start date <input id="n-sd" type="date" required></label>
+          <label class="inl">Internship duration (months) <input id="n-duration" type="number" min="1" max="120" value="3" style="width:90px"></label>
+          <label class="inl">Planned last date <input id="n-ed" type="date" readonly title="Automatically calculated from start date and duration"></label>
+          <label class="inl">Shift <input id="n-s" type="time" value="09:00"> to <input id="n-e" type="time" value="17:00"></label>
+          <input id="n-remark" placeholder="Remark / reason for leaving (optional)" style="min-width:260px">
+          <button class="btn green" id="n-add">Add intern</button></div>
+          <p class="note">The planned last date is calculated automatically. If an intern leaves early, use Remove and enter their actual last working date; working duration is calculated automatically for HR.</p>
+          <div id="n-msg" class="msg"></div></div>
+        <div class="scroll"><table class="grid" id="intern-grid"></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="hr-modal" class="modal" hidden>
+  <div class="modalbox">
+    <h3>HR CSV</h3>
+    <p class="note" style="margin:0 0 10px">Which interns should the HR CSV include? (This payroll month)</p>
+    <button class="btn green full" data-hrscope="live">&#8681; Live interns</button>
+    <button class="btn full" data-hrscope="left">&#8681; Left (removed) interns</button>
+    <button class="btn full" data-hrscope="all">&#8681; All interns (live + left)</button>
+    <button class="btn full" id="hr-close" style="margin-top:14px">Close</button>
+  </div>
+</div>
+
+<div id="t-modal" class="modal" hidden>
+  <div class="modalbox">
+    <h3>Total Interns</h3>
+    <p class="note" style="margin:0 0 10px">Download HR details for each intern, including certificate name, contacts, email, duration, planned/actual dates, working duration and remarks:</p>
+    <button class="btn green full" data-scope="all">&#8681; All interns (live + left) <b id="t-all"></b></button>
+    <button class="btn full" data-scope="active">&#8681; Active (live) interns only <b id="t-active"></b></button>
+    <button class="btn full" data-scope="left">&#8681; Left interns only <b id="t-left"></b></button>
+    <button class="btn full" id="t-close" style="margin-top:14px">Close</button>
+  </div>
+</div>
+
+<footer class="bottom">
+  <div class="sheettabs" id="sheettabs"></div>
+  <div class="statusbar"><span id="st-left">Ready</span><span id="st-mid"></span>
+    <span class="right">Year <select id="st-year"></select></span></div>
+</footer>
+<script src="/attendance/static/app.js"></script></body></html>

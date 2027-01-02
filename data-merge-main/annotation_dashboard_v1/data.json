@@ -1,0 +1,330 @@
+{
+  "sheets": [
+    {
+      "id": "701e00a0",
+      "name": "UBI",
+      "instructions": "# Before you start Annotation\nSelect your sheet: Pick your assigned branch/sheet (e.g., UBI, SBI, etc.) from the tabs at the bottom of the screen.\n\nReview class examples: Find your assigned class in the reference table.\n\nGreen column: Shows the correct way to draw the box.\n\nRed column: Shows common mistakes to avoid.\n\nCompare your work: Click any reference image to zoom in and double-check your annotations against the examples.\n\n# General Annotation rules\nDraw tight boxes: Snap bounding boxes snugly to the edges of the visible object. Avoid extra background space.\n\nAnnotate all listed objects: Mark every instance of the assigned classes, even if it is small, distant, or partially hidden (occluded).\n\nOnly annotate visible parts: If an object is partially hidden behind a counter, wall, or person, draw the box only around the visible part. Never guess or hallucinate hidden parts.\n\nOne box per object: Never merge two people or two separate objects into a single box.\n\nUse \"others\" carefully: Use the others class only when an object does not fit any of the predefined classes.\n\nCoordinate / Class format: Save annotations in the standard YOLO format (<class_id> <x_center> <y_center> <width> <height>).\n\n# Before you submit\nSelf-Audit: Re-check every frame to ensure no small objects or partially hidden people were missed.\n\nCheck Class IDs: Confirm that bounding boxes are assigned to the correct class labels.\n\nWhen in doubt: Ask your team lead if you are unsure about any object. Do not guess.",
+      "classes": [
+        {
+          "id": "194765071b",
+          "name": "person",
+          "sample": [
+            {
+              "file": "194765071b_sample_bbcb0ba6.png",
+              "desc": ""
+            }
+          ],
+          "do": [
+            {
+              "file": "194765071b_do_b9d6aaf8.png",
+              "desc": "Annotate each and every person in the image "
+            },
+            {
+              "file": "194765071b_do_91f1e059.png",
+              "desc": "Annotate the person till knee length"
+            }
+          ],
+          "dont": [
+            {
+              "file": "194765071b_dont_ccd71d0c.png",
+              "desc": "Align the bonding box properly "
+            },
+            {
+              "file": "194765071b_dont_55394f00.png",
+              "desc": "Don't leave extra space "
+            }
+          ],
+          "do_note": "Represents any visible human body, whether standing, sitting, walking, or partially occluded.\n\nHow to Annotate (Do's):\n\nDraw a single tight bounding box covering the entire visible body (from the very top of the head/helmet down to the lowest visible limb/foot.\n\nIf the person is sitting behind a desk or partition, cover from the top of the head down to where the desk cuts them off.\n\nKeep box margins flush with the person’s outer edges; minimize empty background space.",
+          "dont_note": "How NOT to Annotate (Don'ts):\n\nDo not crop arbitrarily: Avoid cutting off visible arms, shoulders, or legs when they clearly belong to the person.   \n\nDo not include furniture/objects: Do not expand the box to encompass office chairs, computer monitors, or counters unless they overlap within the body silhouette.   \n\nDo not hallucinate hidden body parts: If the lower body is hidden behind a desk, end the bounding box at the desk line rather than guessing where the feet are.",
+          "class_id": "0"
+        },
+        {
+          "id": "e7a69917f2",
+          "name": "helmet",
+          "sample": [
+            {
+              "file": "e7a69917f2_sample_ea32736b.png",
+              "desc": ""
+            }
+          ],
+          "do": [
+            {
+              "file": "e7a69917f2_do_a2aec83b.png",
+              "desc": ""
+            },
+            {
+              "file": "e7a69917f2_do_b7368e9f.png",
+              "desc": "Take full face of the person if showing in the image "
+            }
+          ],
+          "dont": [
+            {
+              "file": "e7a69917f2_dont_fd499b04.png",
+              "desc": "Align helmet bonding box with person properly "
+            },
+            {
+              "file": "e7a69917f2_dont_e0c800b4.png",
+              "desc": "Don't take only helmet take face also"
+            },
+            {
+              "file": "e7a69917f2_dont_7048bf46.png",
+              "desc": "Don't annotate the helmet kept aside "
+            }
+          ],
+          "do_note": "How to annotate:\n\nDraw the box closely around the outer edge of the helmet while it is being worn.   \n\nInclude the full shell, visor shield, and chin guard.",
+          "dont_note": "How NOT to annotate:\n\nDo NOT annotate helmets kept aside on a chair, table, or counter.\n\nDo not extend the box downward into the neck or chest.   \n\nDo not label normal caps, beanies, or hair as helmets.   \n\nDo not add a face uncover box if the face is hidden behind a full helmet.\n",
+          "class_id": "1"
+        },
+        {
+          "id": "e15a41ed94",
+          "name": "face_uncover",
+          "sample": [
+            {
+              "file": "e15a41ed94_sample_7596733a.png",
+              "desc": ""
+            }
+          ],
+          "do": [
+            {
+              "file": "e15a41ed94_do_3548d7e4.png",
+              "desc": "Align person and face uncover boundary properly"
+            },
+            {
+              "file": "e15a41ed94_do_910e07a3.png",
+              "desc": "Properly align the face uncover class with person class "
+            }
+          ],
+          "dont": [
+            {
+              "file": "e15a41ed94_dont_1ca1945a.png",
+              "desc": "Align the face properly and take full face "
+            }
+          ],
+          "do_note": "How to annotate:\n\nDraw a tight box from the top of the hair/forehead down to the bottom of the chin.   \n\nAnnotate this whenever the eyes, nose, or head shape are uncovered.   \n\nThis box sits inside the bigger person box.  ",
+          "dont_note": "How NOT to annotate:\n\nDo not label faces covered by a full-face helmet,masks,scarf,pagdi.   \n\nDo not drag the box down past the chin into the neck or shirt collar.   \n\nDo not make the box too wide into the shoulders.   ",
+          "class_id": "2"
+        },
+        {
+          "id": "75186a53ae",
+          "name": "pagdi",
+          "sample": [
+            {
+              "file": "75186a53ae_sample_1025126f.png",
+              "desc": ""
+            },
+            {
+              "file": "75186a53ae_sample_d07b33e5.png",
+              "desc": ""
+            }
+          ],
+          "do": [
+            {
+              "file": "75186a53ae_do_608ecc20.png",
+              "desc": ""
+            },
+            {
+              "file": "75186a53ae_do_cdac556b.png",
+              "desc": "Align the image properly , take full face in pagdi "
+            }
+          ],
+          "dont": [
+            {
+              "file": "75186a53ae_dont_17d4fb94.png",
+              "desc": "Don't take only pagdi take full face "
+            }
+          ],
+          "do_note": "What it is: \nOnly traditional, cultural, or religious head covering worn on a person’s head (such as a turban, dastar, pagdi, prayer cap.   \n\nHow to annotate (Do's):\n\nAlign the bounding box tightly: Ensure the box is properly aligned with the outer edges of the headwear and head without unnecessary margins.   \n\nInclude the full head and face: Draw the bounding box to capture the entire head region, including the full face and the turban/cap together from the top of the headwear down to the chin.  \n\n Keep inside person: Ensure this bounding box is nested properly inside the main person",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo not crop the face: Do not cut off the lower face, chin, or jawline.   \n\nDo not extend into the neck or shoulders: Stop right at the chin/jawline; do not pull the box down into the neck, collar, or chest.   \n\nDo not misalign the box: Avoid tilted, loose, or offset boxes that capture excessive background space.   \n\nDo not confuse with helmet: Motorbike helmets and safety hard hats belong strictly to the helmet class",
+          "class_id": "3"
+        },
+        {
+          "id": "3ffecb2261",
+          "name": "fire",
+          "sample": [
+            {
+              "file": "3ffecb2261_sample_bd7947f0.png",
+              "desc": ""
+            }
+          ],
+          "do": [
+            {
+              "file": "3ffecb2261_do_b692ab89.png",
+              "desc": "For balck and white image "
+            },
+            {
+              "file": "3ffecb2261_do_0b4a85f6.png",
+              "desc": ""
+            }
+          ],
+          "dont": [
+            {
+              "file": "3ffecb2261_dont_9cb3ad63.png",
+              "desc": "Not to consider buld light as fire "
+            },
+            {
+              "file": "3ffecb2261_dont_a0922802.png",
+              "desc": "Do not consider vehicle lights as fire class "
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight bounding box closely around the actual flame body\n\nReal, active open flames and combustions (e.g., lit paper, matches, burning cloth, or structure fires).",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDO NOT annotate system or battery lights: LED indicators, server lights, UPS status lights, tubes, and emergency lamps are not fire.   \n\nDO NOT annotate vehicle lights: Headlights, taillights, brake lights, indicators, or illuminated reflectors must never be labeled as fire.  \n\n Do not annotate light glare / lens flare: Do not stretch the bounding box into the glow, ambient illumination, reflections on clothing, or camera flares surrounding the flame.   \n\nDo not include non-burning objects: Do not enclose unburned parts of paper, hands, or surrounding tables unless they are actively engulfed in flames. ",
+          "class_id": "4"
+        },
+        {
+          "id": "08bf26d80a",
+          "name": "weapon",
+          "sample": [
+            {
+              "file": "08bf26d80a_sample_6af1bc2c.png",
+              "desc": ""
+            }
+          ],
+          "do": [
+            {
+              "file": "08bf26d80a_do_c78df349.png",
+              "desc": ""
+            },
+            {
+              "file": "08bf26d80a_do_3e9dc425.png",
+              "desc": ""
+            }
+          ],
+          "dont": [],
+          "do_note": "\n",
+          "dont_note": "",
+          "class_id": "5"
+        },
+        {
+          "id": "202f19f91a",
+          "name": "knife",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "6"
+        },
+        {
+          "id": "7977490389",
+          "name": "UPS",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "7"
+        },
+        {
+          "id": "cde39f0391",
+          "name": "Cylinder",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "8"
+        },
+        {
+          "id": "ccf65a22f1",
+          "name": "bags",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "9"
+        },
+        {
+          "id": "d4df4221c4",
+          "name": "Handbags",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "10"
+        },
+        {
+          "id": "dc33ab52c9",
+          "name": "Suitcase",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "11"
+        },
+        {
+          "id": "627c527097",
+          "name": "cartons",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "12"
+        },
+        {
+          "id": "4aca47e4c5",
+          "name": "Batteries",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "13"
+        },
+        {
+          "id": "90d8c3abb4",
+          "name": "mask",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "14"
+        },
+        {
+          "id": "56ad46020e",
+          "name": "burka",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "15"
+        },
+        {
+          "id": "388b3c6f5e",
+          "name": "cap",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "16"
+        },
+        {
+          "id": "119ea0f3b3",
+          "name": "scarf",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "17"
+        },
+        {
+          "id": "bb02ab382a",
+          "name": "others",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "18"
+        }
+      ]
+    }
+  ]
+}

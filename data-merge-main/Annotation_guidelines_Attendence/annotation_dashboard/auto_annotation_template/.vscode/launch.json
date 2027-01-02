@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Auto annotate",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/auto_annotate.py",
+      "console": "integratedTerminal",
+      "args": []
+    },
+    {
+      "name": "Auto annotate (with preview pictures)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/auto_annotate.py",
+      "console": "integratedTerminal",
+      "args": ["--preview"]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workforce Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* --u scales the whole layout with the window: the design is drawn on a 1672 x 941 canvas. Greens match the Attendance Book. */
+:root{--u:min(100vw/1672,100vh/941);--g:#217346;--gd:#0b5a38;--ink:#454b5a;--line:#c3cbd0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;color:var(--ink);background:#f1f3f5;font-family:"Noto Sans","Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:3px solid #8ab4f8;outline-offset:3px;border-radius:6px}
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:max(52px,calc(93*var(--u)));padding:0 calc(28*var(--u));background:var(--g);color:#fff}
+.brand{display:flex;align-items:center;font-size:max(14px,calc(22.5*var(--u)));white-space:nowrap}
+.brand svg{width:max(20px,calc(32*var(--u)));height:max(20px,calc(32*var(--u)));margin-right:calc(18*var(--u))}
+.brand b{font-size:max(17px,calc(27.5*var(--u)));letter-spacing:-.02em;padding-right:calc(33*var(--u));margin-right:calc(43*var(--u));border-right:2px solid #ffffffb0;line-height:1.5}
+.status{display:flex;align-items:center;font-size:max(12px,calc(18.5*var(--u)));white-space:nowrap}
+.st{display:flex;align-items:center;gap:calc(14*var(--u))}.st+.st{margin-left:calc(24*var(--u));padding-left:calc(24*var(--u));border-left:2px solid #ffffffb0;min-height:calc(38*var(--u))}
+.ic{width:max(20px,calc(35*var(--u)));height:max(20px,calc(35*var(--u)));flex:none}
+.dot{width:max(10px,calc(21*var(--u)));height:max(10px,calc(21*var(--u)));border-radius:50%;background:#c9d3cd}.on .dot{background:#74f08a}.off .dot{background:#ff6b5e}
+.admin{position:relative}.admin summary{display:flex;align-items:center;gap:calc(12*var(--u));cursor:pointer;list-style:none}.admin summary::-webkit-details-marker{display:none}.chev{width:11px}
+.admin nav{position:absolute;right:0;top:calc(100% + 12px);min-width:210px;background:#fff;color:#222;border:1px solid var(--line);border-radius:8px;padding:6px;box-shadow:0 10px 26px #0003}
+.admin nav a{display:block;padding:10px 12px;border-radius:5px;font-size:14px}.admin nav a:hover{background:#e6f2eb;color:var(--gd)}
+main{margin:calc(23*var(--u)) calc(17*var(--u));padding:calc(42*var(--u)) calc(21*var(--u)) calc(22*var(--u));background:#fcfdfd;border:1.5px solid var(--line);border-radius:calc(14*var(--u))}
+.hero{display:flex;align-items:center;margin:0 calc(12*var(--u)) calc(41*var(--u));padding:0 calc(12*var(--u)) calc(28*var(--u));border-bottom:max(2px,calc(4*var(--u))) solid var(--g)}
+.hero svg{width:calc(133*var(--u));flex:none;margin-right:calc(40*var(--u));color:var(--gd)}
+h1{font-size:calc(66*var(--u));line-height:1.12;letter-spacing:-.02em;color:var(--gd)}
+.hero p{font-size:calc(27*var(--u));margin-top:calc(8*var(--u))}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:calc(31*var(--u));margin:0 calc(12*var(--u))}
+.card{overflow:hidden;background:#fff;border:1.5px solid var(--line);border-radius:calc(24*var(--u));box-shadow:0 2px 6px #0001;transition:box-shadow .2s}.card:hover{box-shadow:0 6px 20px #0b5a3830}
+.card header{display:flex;align-items:center;gap:calc(29*var(--u));height:calc(120*var(--u));padding:0 calc(42*var(--u));margin:-1.5px;background:var(--g);color:#fff}
+.card header svg{width:calc(78*var(--u));height:calc(74*var(--u));flex:none}
+h2{font-size:calc(38*var(--u));letter-spacing:-.02em;white-space:nowrap}.att h2{font-size:calc(35*var(--u))}
+.body{display:flex;align-items:center;height:calc(252*var(--u));padding:0 calc(30*var(--u)) 0 calc(42*var(--u))}
+.art{width:calc(196*var(--u));flex:none;margin-top:calc(-16*var(--u))}
+.tx{flex:1;align-self:stretch;margin:calc(39*var(--u)) 0 calc(24*var(--u)) calc(36*var(--u));padding:calc(12*var(--u)) 0 0 calc(31*var(--u));position:relative}
+.tx::before{content:"";position:absolute;left:0;top:0;width:2px;height:calc(174*var(--u));background:var(--line)}
+.tx p{font-size:calc(25.5*var(--u));line-height:1.35;max-width:16em}.att .tx p{max-width:13.5em}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:calc(18*var(--u));height:calc(66*var(--u));padding:0 calc(46*var(--u));margin:calc(34*var(--u)) 0 0 calc(77*var(--u));border-radius:50px;background:#1c8a50;color:#fff;font-size:calc(24*var(--u));font-weight:700;letter-spacing:-.01em;white-space:nowrap;transition:background .2s}.go:hover{background:#176f41}
+.go svg{width:calc(26*var(--u));height:calc(26*var(--u))}
+.future{display:flex;align-items:center;margin-top:calc(43*var(--u));min-height:calc(105*var(--u));padding:0 calc(36*var(--u));border:1.5px solid var(--line);border-radius:calc(26*var(--u));background:#fff;color:var(--g)}
+.rocket{width:calc(52*var(--u));flex:none;margin-right:calc(23*var(--u))}
+h3{font-size:calc(26*var(--u));letter-spacing:-.02em;white-space:nowrap;padding-right:calc(18*var(--u))}
+.future ul{display:flex;list-style:none}
+.future li{display:flex;align-items:center;gap:calc(22*var(--u));height:calc(64*var(--u));margin-left:calc(40*var(--u));padding-left:calc(40*var(--u));border-left:2px solid var(--line);font-size:calc(24*var(--u));white-space:nowrap;cursor:default}
+.future li svg{width:calc(40*var(--u));height:calc(40*var(--u));color:var(--g)}.future li{color:var(--ink)}
+@media (max-width:900px){
+  :root{--u:.62px}
+  .top{flex-wrap:wrap;gap:8px 16px;padding:10px 14px}.brand{font-size:13px}
+  main{margin:12px;padding:20px 14px;border-radius:10px}.hero{margin:0 0 18px;padding:0 0 16px}.hero svg{width:64px;margin-right:16px}h1{font-size:30px}.hero p{font-size:14px}
+  .cards{grid-template-columns:1fr;gap:16px;margin:0}.card{border-radius:12px}.card header{height:58px;padding:0 16px;gap:14px}.card header svg{width:34px;height:34px}h2,.att h2{font-size:19px;white-space:normal}
+  .body{height:auto;padding:18px 16px}.art{width:96px;margin:0}.tx{margin:0 0 0 16px;padding:0 0 0 16px}.tx::before{height:100%}.tx p{font-size:15px}.go{height:42px;font-size:15px;padding:0 20px;gap:10px;margin:14px 0 0}.go svg{width:18px;height:18px}
+  .future{flex-wrap:wrap;margin-top:16px;padding:14px 16px;gap:10px 0;border-radius:12px}h3{font-size:17px}.future ul{flex-wrap:wrap;gap:12px 22px;width:100%}.future li{height:auto;margin:0;padding:0;border:0;font-size:14px;gap:8px}.future li svg{width:20px;height:20px}
+}
+@media (max-width:480px){.brand span{display:none}.brand b{border:0}.art{width:80px}.tx{margin-left:12px;padding-left:12px}.go{padding:0 15px}.status{font-size:11.5px}.st{gap:6px}.st+.st{margin-left:9px;padding-left:9px}.ic{width:17px;height:17px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 1.5a1 1 0 0 1 1 1V4h8V2.500a1 1 0 1 1 2 0V4h1.500A2.5 2.5 0 0 1 22 6.500v13a2.5 2.5 0 0 1-2.5 2.500h-15A2.5 2.5 0 0 1 2 19.500v-13A2.5 2.5 0 0 1 4.5 4H6V2.500a1 1 0 0 1 1-1zM4 9v10.500a.5.5 0 0 0 .5.5h15a.5.5 0 0 0 .5-.5V9zm2 2h3v3H6zm4.5 0h3v3h-3zm4.5 0h3v3h-3zM6 15.500h3v3H6zm4.5 0h3v3h-3zm4.5 0h3v3h-3z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Workforce Hub home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#fff"/><path d="M4 9h24M4 16h24M4 23h24M10 4v24M16 4v24M22 4v24" stroke="#217346" stroke-width="1.5"/></svg><b>Workforce Hub</b><span>Annotate &nbsp;&bull;&nbsp; Track &nbsp;&bull;&nbsp; Manage</span></a>
+  <div class="status">
+    <span class="st"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span id="today"></span></span>
+    <span class="st" id="online" role="status"><i class="dot"></i><span>Checking&hellip;</span></span>
+    <details class="st admin">
+      <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm0 4.500a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.600zM5.5 18.200c.8-2.6 3.3-3.9 6.5-3.900s5.7 1.3 6.5 3.900A9 9 0 0 1 12 21a9 9 0 0 1-6.5-2.800z"/></svg>Admin
+        <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.500L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <nav><a href="/attendance/#admin">Attendance admin login</a><a href="/annotation/">Annotation guidelines</a></nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <section class="hero"><svg viewBox="0 0 134 98" aria-hidden="true"><g fill="currentColor"><circle cx="67" cy="18" r="18"/><circle cx="25" cy="29" r="14"/><circle cx="109" cy="29" r="14"/><path d="M36 92V66q0-25 31-25t31 25v26q0 6-6 6H42q-6 0-6-6z"/><path d="M40 48Q33 53 31 66v22H5q-5 0-5-5V67q0-20 25-20 9 0 15 1zM94 48q7 5 9 18v22h26q5 0 5-5V67q0-20-25-20-9 0-15 1z"/></g></svg><div><h1>Workforce Hub</h1><p>Standardize Annotation. Track Attendance. Monitor Productivity.</p></div></section>
+
+  <section class="cards">
+    <article class="card">
+      <header><svg viewBox="0 0 78 66" aria-hidden="true"><path d="M3 8h72v50H48q-5 0-9 5-4-5-9-5H3z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M9 4q18-4 29 5v45Q27 46 9 50zM69 4q-18-4-29 5v45q11-8 29-4z" fill="#fff"/><path d="M15 16q9-1 17 3M15 25q9-1 17 3M15 34q9-1 17 3M63 16q-9-1-17 3M63 25q-9-1-17 3M63 34q-9-1-17 3" fill="none" stroke="#217346" stroke-width="3"/></svg><h2>Annotation Guidelines</h2></header>
+      <div class="body"><svg class="art" viewBox="0 0 196 144" aria-hidden="true"><path d="M8 20q0-6 6-6h150q6 0 6 6v104q0 6-6 6h-60q-8 0-15 6-7-6-15-6H14q-6 0-6-6z" fill="#2c8a5c"/><path d="M18 6q42-6 71 14v108q-30-17-71-11z" fill="#b5e0cc"/><path d="M160 6q-42-6-71 14v108q30-17 71-11z" fill="#cdeadd"/><path d="M32 28q25-1 44 8M32 48q25-1 44 8M32 68q25-1 44 8M32 88q25-1 44 8M146 28q-25-1-44 8M146 48q-25-1-44 8M146 68q-25-1-44 8" fill="none" stroke="#3d9a6d" stroke-width="6"/><circle cx="154" cy="101" r="38" fill="#11804c"/><path d="M137 102l12 12 23-25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tx"><p>Learn annotation standards, alert rules and best practices.</p><a class="go" href="/annotation/">Open Guidelines <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+    </article>
+    <article class="card att">
+      <header><svg viewBox="0 0 92 78" aria-hidden="true"><path fill="#fff" d="M8 8h56q7 0 7 7v8H1v-8q0-7 7-7zM1 27h70v38q0 7-7 7H8q-7 0-7-7z"/><path d="M18 3v9M54 3v9" stroke="#217346" stroke-width="10" stroke-linecap="round"/><path d="M18 3v9M54 3v9" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path fill="#217346" d="M11 35h9v9h-9zM25 35h9v9h-9zM39 35h9v9h-9zM53 35h9v9h-9zM11 50h9v9h-9zM25 50h9v9h-9zM39 50h9v9h-9z"/><circle cx="71" cy="58" r="19" fill="#fff" stroke="#217346" stroke-width="4"/><path d="M71 47v12l8 4" fill="none" stroke="#217346" stroke-width="3.5" stroke-linecap="round"/></svg><h2>Attendance &amp; Daily Summary</h2></header>
+      <div class="body"><svg class="art" viewBox="0 0 196 144" aria-hidden="true"><rect x="13" y="12" width="122" height="124" rx="10" fill="#dcf1e7" stroke="#b9dccb" stroke-width="2"/><path d="M12 38V22q0-10 10-10h104q10 0 10 10v16z" fill="#1c8a50"/><rect x="36" y="0" width="11" height="26" rx="5.5" fill="#5f8574"/><rect x="101" y="0" width="11" height="26" rx="5.500" fill="#5f8574"/><g fill="#52b584"><path d="M29 52h15v14H29zM51 52h15v14H51zM73 52h15v14H73zM95 52h15v14H95zM29 73h15v14H29zM51 73h15v14H51zM73 73h15v14H73zM29 94h15v14H29zM51 94h15v14H51z"/></g><circle cx="132" cy="98" r="37" fill="#eaf7f1" stroke="#177a48" stroke-width="8"/><path d="M132 79v20l12 4" fill="none" stroke="#177a48" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tx"><p>View intern attendance and daily annotation counts.</p><a class="go" href="/attendance/">View Summary <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+    </article>
+  </section>
+
+  <section class="future" aria-label="Future features, coming soon">
+    <svg class="rocket" viewBox="0 0 48 48" aria-hidden="true"><path fill="#1c8a50" fill-rule="evenodd" d="M45 3C32 2 22 8 16 18l-9 2-5 9 9-1 9 9-1 9 9-5 2-9C40 26 46 16 45 3zM32 12a4.5 4.5 0 1 1 0 9 4.5 4.500 0 0 1 0-9z"/><path fill="#6fb893" d="M9 32c-4 2-5 7-6 13 6-1 11-2 13-6z"/></svg><h3>Future Features</h3>
+    <ul>
+      <li title="Coming soon"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 14h5v8H2zM9.5 8h5v14h-5zM17 2h5v20h-5z"/></svg>Reports</li>
+      <li title="Coming soon"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10 1h4l.6 3 2 .9L19.2 3 22 5.800l-1.8 2.6.8 2L24 11v3l-3 .6-.8 2 1.8 2.600L19.2 22l-2.6-1.8-2 .8L14 24h-4l-.6-3-2-.8L4.8 22 2 19.200l1.8-2.6-.8-2L0 14v-3l3-.6.8-2L2 5.8 4.8 3l2.6 1.9 2-.9zM12 8.200a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.400z"/></svg>Settings</li>
+      <li title="Coming soon"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 1h4v10h5l-7 7-7-7h5zM2 20h20v3H2z"/></svg>Export Data</li>
+      <li title="Coming soon"><svg><use href="#i-cal"/></svg>Monthly Overview</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+  // "Tue, 22 Dec 2026"
+  function showDate() {
+    var d = new Date(), D = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    document.getElementById("today").textContent = D[d.getDay()] + ", " + d.getDate() + " " + M[d.getMonth()] + " " + d.getFullYear();
+  }
+  async function checkOnline() {
+    var ok = false, el = document.getElementById("online");
+    try { ok = (await fetch("/attendance/api/admin/me", {cache: "no-store"})).ok; } catch (e) { /* server not reachable */ }
+    el.classList.toggle("on", ok); el.classList.toggle("off", !ok);
+    el.lastElementChild.textContent = ok ? "System Online" : "System Offline";
+  }
+  showDate(); checkOnline(); setInterval(function () { showDate(); checkOnline(); }, 60000);
+  document.addEventListener("click", function (e) { var m = document.querySelector(".admin"); if (!m.contains(e.target)) m.open = false; });
+</script>
+</body>
+</html>

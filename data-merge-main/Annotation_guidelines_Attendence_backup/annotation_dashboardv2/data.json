@@ -1,0 +1,492 @@
+{
+  "sheets": [
+    {
+      "id": "57be9b98",
+      "name": "UBI",
+      "instructions": "# Before you start\n1. Pick your sheet (UBI, SBI ...) from the tabs at the bottom of the screen.\n2. Find the class in the table. The green column shows the correct way to draw the box. The red column shows common mistakes.\n3. Click any image to zoom in and compare it with your own work.\n\n# General rules\n- Draw the box tightly around the visible part of the object.\n- Annotate every object of the listed classes, even if it is small or partly hidden.\n- Never merge two objects into one box.\n- Use \"others\" only when no listed class fits.\n\n# Before you submit\n- Re-check every frame for missed objects.\n- Ask your lead if you are unsure. Do not guess.",
+      "classes": [
+        {
+          "id": "15c8be48a9",
+          "name": "person",
+          "sample": [],
+          "do": [
+            {
+              "file": "15c8be48a9_do_35a7dd37.png",
+              "desc": "1)Annotate each and every person in the image\n2)don't miss any one of person"
+            },
+            {
+              "file": "15c8be48a9_do_6536d2e8.png",
+              "desc": "Annotate the person till knee "
+            },
+            {
+              "file": "15c8be48a9_do_0f094cec.png",
+              "desc": ""
+            }
+          ],
+          "dont": [
+            {
+              "file": "15c8be48a9_dont_d48182ba.png",
+              "desc": "Align the bonding box properly"
+            },
+            {
+              "file": "15c8be48a9_dont_8550ab1a.png",
+              "desc": "Don't leave extra space"
+            }
+          ],
+          "do_note": "Represents any visible human body, whether standing, sitting, walking, or partially occluded.\n\nHow to Annotate (Do's):\n\nDraw a single tight bounding box covering the entire visible body (from the very top of the head/helmet down to the lowest visible limb/foot.\n\nIf the person is sitting behind a desk or partition, cover from the top of the head down to where the desk cuts them off.\n\nKeep box margins flush with the person’s outer edges; minimize empty background space.",
+          "dont_note": "How NOT to Annotate (Don'ts):\n\nDo not crop arbitrarily: Avoid cutting off visible arms, shoulders, or legs when they clearly belong to the person.   \n\nDo not include furniture/objects: Do not expand the box to encompass office chairs, computer monitors, or counters unless they overlap within the body silhouette.   \n\nDo not hallucinate hidden body parts: If the lower body is hidden behind a desk, end the bounding box at the desk line rather than guessing where the feet are.",
+          "class_id": "0"
+        },
+        {
+          "id": "b18b0be6ee",
+          "name": "helmet",
+          "sample": [],
+          "do": [
+            {
+              "file": "b18b0be6ee_do_235febe8.png",
+              "desc": "1)if possible proper align bounding box of helmet with person\n2)include helmet transparent glass also \n3)only annotated that helmet those are wearing by person\n"
+            },
+            {
+              "file": "b18b0be6ee_do_cd9affba.png",
+              "desc": "in this scene person wearing helmet on his head take helmet including full face also"
+            }
+          ],
+          "dont": [
+            {
+              "file": "b18b0be6ee_dont_552fc531.png",
+              "desc": "Align helmet bonding box with person properly"
+            },
+            {
+              "file": "b18b0be6ee_dont_a7bf9f41.png",
+              "desc": "Don't take only helmet take face also"
+            },
+            {
+              "file": "b18b0be6ee_dont_563a38eb.png",
+              "desc": "1)Don't annotate the helmet kept aside\n"
+            }
+          ],
+          "do_note": "How to annotate:\n\nDraw the box closely around the outer edge of the helmet while it is being worn.   \n\nInclude the full shell, visor shield, and chin guard.",
+          "dont_note": "How NOT to annotate:\n\nDo NOT annotate helmets kept aside on a chair, table, or counter.\n\nDo not extend the box downward into the neck or chest.   \n\nDo not label normal caps, beanies, or hair as helmets.   \n\nDo not add a face uncover box if the face is hidden behind a full helmet.",
+          "class_id": "1"
+        },
+        {
+          "id": "6ffe6a5da8",
+          "name": "face_uncover",
+          "sample": [],
+          "do": [
+            {
+              "file": "6ffe6a5da8_do_0218eebc.png",
+              "desc": "Align person and face uncover boundary properly"
+            },
+            {
+              "file": "6ffe6a5da8_do_cf87f106.png",
+              "desc": "Properly align the face uncover class with person class "
+            }
+          ],
+          "dont": [
+            {
+              "file": "6ffe6a5da8_dont_951871ac.png",
+              "desc": "Align the face properly and take full face"
+            }
+          ],
+          "do_note": "How to annotate:\n\nDraw a tight box from the top of the hair/forehead down to the bottom of the chin.   \n\nAnnotate this whenever the eyes, nose, or head shape are uncovered.   \n\nThis box sits inside the bigger person box.",
+          "dont_note": "How NOT to annotate:\n\nDo not label faces covered by a full-face helmet,masks,scarf,pagdi.   \n\nDo not drag the box down past the chin into the neck or shirt collar.   \n\nDo not make the box too wide into the shoulders.",
+          "class_id": "2"
+        },
+        {
+          "id": "f1239c7e1a",
+          "name": "pagdi",
+          "sample": [],
+          "do": [
+            {
+              "file": "f1239c7e1a_do_1b3ea6f0.png",
+              "desc": "1)annotated as given in image\n2)any religious cap considers as pagri"
+            },
+            {
+              "file": "f1239c7e1a_do_3fc8ef0c.png",
+              "desc": "Align the image properly , take full face in pagdi"
+            }
+          ],
+          "dont": [
+            {
+              "file": "f1239c7e1a_dont_f05b7cd8.png",
+              "desc": "Don't take only pagdi take full face "
+            }
+          ],
+          "do_note": "What it is: \nOnly traditional, cultural, or religious head covering worn on a person’s head (such as a turban, dastar, pagdi, prayer cap.   \n\nHow to annotate (Do's):\n\nAlign the bounding box tightly: Ensure the box is properly aligned with the outer edges of the headwear and head without unnecessary margins.   \n\nInclude the full head and face: Draw the bounding box to capture the entire head region, including the full face and the turban/cap together from the top of the headwear down to the chin.  \n\n Keep inside person: Ensure this bounding box is nested properly inside the main person",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo not crop the face: Do not cut off the lower face, chin, or jawline.   \n\nDo not extend into the neck or shoulders: Stop right at the chin/jawline; do not pull the box down into the neck, collar, or chest.   \n\nDo not misalign the box: Avoid tilted, loose, or offset boxes that capture excessive background space.   \n\nDo not confuse with helmet: Motorbike helmets and safety hard hats belong strictly to the helmet class",
+          "class_id": "3"
+        },
+        {
+          "id": "c36236c92a",
+          "name": "fire",
+          "sample": [],
+          "do": [
+            {
+              "file": "c36236c92a_do_4257f60d.png",
+              "desc": "1)Annotated as per given image for black and white image"
+            },
+            {
+              "file": "c36236c92a_do_a9cfa107.png",
+              "desc": "can annotated two fires as per in given images"
+            }
+          ],
+          "dont": [
+            {
+              "file": "c36236c92a_dont_4be71f6c.png",
+              "desc": "1)Not to consider light as fire \n2)ask to senior don't consider \n"
+            },
+            {
+              "file": "c36236c92a_dont_f98157cd.png",
+              "desc": "Do not consider vehicle lights as fire class "
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight bounding box closely around the actual flame body\n\nReal, active open flames and combustions (e.g., lit paper, matches, burning cloth, or structure fires).",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDO NOT annotate system or battery lights: LED indicators, server lights, UPS status lights, tubes, and emergency lamps are not fire.   \n\nDO NOT annotate vehicle lights: Headlights, taillights, brake lights, indicators, or illuminated reflectors must never be labeled as fire.  \n\n Do not annotate light glare / lens flare: Do not stretch the bounding box into the glow, ambient illumination, reflections on clothing, or camera flares surrounding the flame.   \n\nDo not include non-burning objects: Do not enclose unburned parts of paper, hands, or surrounding tables unless they are actively engulfed in flames. ",
+          "class_id": "4"
+        },
+        {
+          "id": "28c40cabc6",
+          "name": "weapon",
+          "sample": [],
+          "do": [
+            {
+              "file": "28c40cabc6_do_dac5f892.png",
+              "desc": "Take full weapon in bonding box.\n"
+            },
+            {
+              "file": "28c40cabc6_do_ced9802b.png",
+              "desc": ""
+            }
+          ],
+          "dont": [
+            {
+              "file": "28c40cabc6_dont_7e78c2f5.png",
+              "desc": "don't leave extra spaces \n"
+            },
+            {
+              "file": "28c40cabc6_dont_0381c668.png",
+              "desc": "Don't make multiple bonding boxes "
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight box around the entire visible weapon (blade, barrel, and handle).\n\nAnnotate weapons whether someone is holding them or they are lying on a table or floor.\n\nIf partially covered by hands or clothing, box only the visible parts",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo not include the person's hand, fingers, or wrist inside the box.\n\nDo not label phones, wallets, remotes, or pens as weapons.\n\nDo not guess hidden parts of a weapon inside a pocket or holster.",
+          "class_id": "5"
+        },
+        {
+          "id": "1848321e9b",
+          "name": "knife",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "6"
+        },
+        {
+          "id": "f5a666e3e6",
+          "name": "UPS",
+          "sample": [],
+          "do": [
+            {
+              "file": "f5a666e3e6_do_6b88ba00.png",
+              "desc": "1)Take entire ups box edge to edge."
+            },
+            {
+              "file": "f5a666e3e6_do_a742f602.png",
+              "desc": "In black and white ups looks like this "
+            }
+          ],
+          "dont": [
+            {
+              "file": "f5a666e3e6_dont_cb2e1d38.png",
+              "desc": "1)Do not crop the ups bonding box. \n2) don't confuse in ups and cpu"
+            },
+            {
+              "file": "f5a666e3e6_dont_336252f7.png",
+              "desc": "Take entire ups ."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight box around the full outer casing/cabinet of the UPS unit.\n\nIf the UPS unit sits in a server rack, under a desk, or in an electrical corner, enclose all visible front and side panels.\n\nIf partially blocked by cables or furniture, box only the visible structure of the unit.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo not label normal PC CPU cabinets or desktop towers as ups.\n\nDo not include loose power cables, floor strips, or background walls inside the box.\n\nDo not guess hidden sections if the unit is partially placed behind a cabinet or desk.",
+          "class_id": "7"
+        },
+        {
+          "id": "e953785ebd",
+          "name": "Cylinder",
+          "sample": [],
+          "do": [
+            {
+              "file": "e953785ebd_do_1c6814e5.png",
+              "desc": "Take cylinder also include pipe."
+            },
+            {
+              "file": "e953785ebd_do_f3d3ecc8.png",
+              "desc": "If some part of cylinder having more background space, annotate the remaining part.   "
+            }
+          ],
+          "dont": [
+            {
+              "file": "e953785ebd_dont_2909664f.png",
+              "desc": "Don't take access space."
+            },
+            {
+              "file": "e953785ebd_dont_fad22029.png",
+              "desc": "Not to take the part which contain more background space."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw the bounding box strictly around the dense, solid body of the fire extinguisher.\n\nIf protruding sections (such as an extended hose, loose horn, or hanging strap) create large empty background areas, leave that part out and annotate only the solid main cylinder body.\n\nKeep the box tight flush against the visible edges of the tank to minimize background clutter.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate water jars or water bottles.\n\nDo NOT expand the box to capture loose hoses, handles, or thin nozzles if it creates extra background space.\n\nDo not include wall brackets, signs, or shadows in the box.",
+          "class_id": "8"
+        },
+        {
+          "id": "7be72a5b5b",
+          "name": "bags",
+          "sample": [],
+          "do": [
+            {
+              "file": "7be72a5b5b_do_0b160dee.png",
+              "desc": "Annotate full bag including the bag strips."
+            },
+            {
+              "file": "7be72a5b5b_do_319a7c0f.png",
+              "desc": "Take complete bag when visible."
+            }
+          ],
+          "dont": [
+            {
+              "file": "7be72a5b5b_dont_f01e077c.png",
+              "desc": "Don't take if not visible completely."
+            },
+            {
+              "file": "7be72a5b5b_dont_0034373d.png",
+              "desc": "Take full bag with the strips including."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight box enclosing the main solid body of the bag.\n\nAnnotate bags whether a person is carrying them or they are kept aside on a chair, table, or floor.\n\nIf partially covered by a person’s body or furniture, box only the visible portion of the bag.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate ladies' handbags/purses.\n\nDo NOT annotate small wallets or clutches.\n\nDo NOT annotate light tote bags, polythene covers, or thin shopping carry bags.\n\nDo not stretch the bounding box to include loose hanging straps if they add extra empty background space.",
+          "class_id": "9"
+        },
+        {
+          "id": "7cd3665cda",
+          "name": "Handbags",
+          "sample": [],
+          "do": [
+            {
+              "file": "7cd3665cda_do_a1d13f42.png",
+              "desc": "Annotate only the handbag, Not the entire handbag "
+            },
+            {
+              "file": "7cd3665cda_do_a37d7c92.png",
+              "desc": "Take complete handbag "
+            }
+          ],
+          "dont": [
+            {
+              "file": "7cd3665cda_dont_aa0238d6.png",
+              "desc": "Do not take the strip of handbag as i contain more background space "
+            },
+            {
+              "file": "7cd3665cda_dont_ce10e1bd.png",
+              "desc": "Take entire handbag "
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight box enclosing the main solid pouch/body of the purse or tote bag.\n\nAnnotate whether carried on the shoulder, held in hand, or placed on a table/counter.\n\nIf partially covered by hands or clothing, annotate only the visible portion of the handbag.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate regular backpacks, duffle bags, or travel bags (these belong strictly to bags).\n\nDo NOT annotate small wallets, clutches, or money pouches.\n\nDo not stretch the bounding box over long, loose shoulder straps if it creates excess empty background space.",
+          "class_id": "10"
+        },
+        {
+          "id": "cf39c2a59c",
+          "name": "Suitcase",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "11"
+        },
+        {
+          "id": "98ebd3933c",
+          "name": "cartons",
+          "sample": [],
+          "do": [
+            {
+              "file": "98ebd3933c_do_a5f782e7.png",
+              "desc": "Annotate brown cardboard box as cartons."
+            },
+            {
+              "file": "98ebd3933c_do_aac75264.png",
+              "desc": "Make different boxes for the each cartons."
+            }
+          ],
+          "dont": [
+            {
+              "file": "98ebd3933c_dont_d8d795ea.png",
+              "desc": "Not to take multiple boxes."
+            },
+            {
+              "file": "98ebd3933c_dont_23d98e20.png",
+              "desc": "Wooden box not to label as cartoon."
+            },
+            {
+              "file": "98ebd3933c_dont_39483420.png",
+              "desc": "Not to take steel boxes as cartons."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight rectangular box enclosing the full visible outer structure of the brown cardboard box .\n\nAnnotate boxes whether they are stacked, placed on the floor, or kept on a table/counter.\n\nIf partially blocked by people, furniture, or other boxes, annotate only the visible portion.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate steel boxes or metal trunks.\n\nDo NOT annotate wooden boxes, crates, or pallets.\n\nDo not merge multiple stacked boxes into one large box; annotate each eligible cardboard box individually.\n\nDo not include floor areas, walls, or open table tops inside the bounding box.",
+          "class_id": "12"
+        },
+        {
+          "id": "21aac6ea01",
+          "name": "Batteries",
+          "sample": [],
+          "do": [
+            {
+              "file": "21aac6ea01_do_11b63392.png",
+              "desc": "Annotate the batteries completely."
+            }
+          ],
+          "dont": [
+            {
+              "file": "21aac6ea01_dont_3f96ab75.png",
+              "desc": "Don't annotate the batteries individually "
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a single bounding box enclosing multiple connected/grouped batteries together on the rack, stand, or floor.\n\nEnclose the entire cluster or battery bank unit in one combined boundary rather than separating them into single pieces.\n\nInclude visible battery tops and terminals snugly within the boundary.\n\nIf partially occluded by stands or cabinets, frame the full visible group.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT draw individual bounding boxes for each separate battery block when they are placed or racked together.\n\nDo NOT annotate the UPS or inverter processing unit itself (those belong to ups).\n\nDo not stretch the bounding box to capture long loose wires, cables running across the floor, or the empty rack frame.",
+          "class_id": "13"
+        },
+        {
+          "id": "d7a59a042e",
+          "name": "mask",
+          "sample": [],
+          "do": [
+            {
+              "file": "d7a59a042e_do_98cbf0bd.png",
+              "desc": "Annotate full face with mask."
+            }
+          ],
+          "dont": [
+            {
+              "file": "d7a59a042e_dont_5d82faa1.png",
+              "desc": "Not to annotate only mask ."
+            },
+            {
+              "file": "d7a59a042e_dont_a16c0193.png",
+              "desc": "Don't label if the person having the mask full cover.\n(MARKED IT AS FACE_UNCOVER)"
+            }
+          ],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "14"
+        },
+        {
+          "id": "2005347417",
+          "name": "burka",
+          "sample": [],
+          "do": [
+            {
+              "file": "2005347417_do_9c37cd6b.png",
+              "desc": "If a person in a burka wears a helmet, draw a separate helmet box inside the burka box."
+            },
+            {
+              "file": "2005347417_do_8eb3705f.png",
+              "desc": "Annotate complete burka. "
+            }
+          ],
+          "dont": [
+            {
+              "file": "2005347417_dont_77f72009.png",
+              "desc": "This is not a burka annotate it as person and scarf "
+            },
+            {
+              "file": "2005347417_dont_8557fa1e.png",
+              "desc": "Not to crop the burka take full burka visible."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight bounding box around the entire visible burka from the top of the head down to the hemline or feet.\n\nAnnotate the entire clothed silhouette under the burka class instead of using person.\n\nHelmet on burka: If the person wearing a burka is also wearing a helmet, draw a separate helmet box around the helmet (nested inside the burka box).",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate a person box for someone wearing a full burka (label them as burka instead).\n\nDo NOT annotate face uncover if the face is veiled, masked, or covered. \n\nDo not leave out the helmet if one is being worn over or with the burka. \n\nDo not expand the box into surrounding floor space or background walls.",
+          "class_id": "15"
+        },
+        {
+          "id": "d1e4c5b6bc",
+          "name": "cap",
+          "sample": [],
+          "do": [
+            {
+              "file": "d1e4c5b6bc_do_2b304df4.png",
+              "desc": "Cap on person align align both the bonding box properly."
+            }
+          ],
+          "dont": [
+            {
+              "file": "d1e4c5b6bc_dont_b857c44e.png",
+              "desc": "Annotate complete face with cap till chin."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight box enclosing the entire cap, including the front brim/visor and the crown.\n\nAnnotate caps worn on a person's head (nested inside the person box).   \n\nAlign the box neatly to stop right at the headband/forehead line without capturing extra background space",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate religious caps, turbans, or prayer topis (these belong strictly to pagdi).   \n\nDo NOT annotate motorbike or industrial safety helmets (these belong strictly to helmet).  \n\nDo not drag the box downward over the face, eyes, or neck.   \n\nDo not annotate caps kept aside on tables, chairs, or hooks.",
+          "class_id": "16"
+        },
+        {
+          "id": "211655dfa7",
+          "name": "scarf",
+          "sample": [],
+          "do": [
+            {
+              "file": "211655dfa7_do_7e51f76a.png",
+              "desc": "Take full scarf till shoulder.\n"
+            }
+          ],
+          "dont": [
+            {
+              "file": "211655dfa7_dont_8dadf8d3.png",
+              "desc": "Don't take that much bounding box up to shoulder it enough"
+            }
+          ],
+          "do_note": "How to annotate (Do's)\n\nDraw a tight bounding box enclosing the main visible portion of the worn scarf.Annotate the scarf worn on a person (nested inside the person box).   \n\nIf partially covered by clothing or jackets, box only the visible fabric area.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate full burkas or abayas (these belong strictly to burka).\n\nDo NOT annotate religious turbans or pagdis (these belong strictly to pagdi).\n\nDo not stretch the bounding box to capture long, thin loose ends hanging far down if they create large empty background spaces.\n\nDo not annotate unworn scarves kept aside on racks, chairs, or tables.",
+          "class_id": "17"
+        },
+        {
+          "id": "0a50f604fd",
+          "name": "others",
+          "sample": [],
+          "do": [
+            {
+              "file": "0a50f604fd_do_5e68d737.png",
+              "desc": "1)apart form including class for head or facecover consider it as other for it head and person"
+            }
+          ],
+          "dont": [
+            {
+              "file": "0a50f604fd_dont_cc318e74.png",
+              "desc": "dont annotated full person as other"
+            }
+          ],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "18"
+        }
+      ]
+    },
+    {
+      "id": "9d1a8716",
+      "name": "bob",
+      "instructions": "# Before you start\n1. Pick your sheet (UBI, SBI ...) from the tabs at the bottom of the screen.\n2. Find the class in the table. The green column shows the correct way to draw the box. The red column shows common mistakes.\n3. Click any image to zoom in. Use the mouse wheel or the + / - buttons to zoom.\n\n# General rules\n- Draw the box tightly around the visible part of the object.\n- Annotate every object of the listed classes, even if it is small or partly hidden.\n- Never merge two objects into one box.\n- Use \"others\" only when no listed class fits.\n\n# Before you submit\n- Re-check every frame for missed objects.\n- Ask your lead if you are unsure. Do not guess.",
+      "classes": [
+        {
+          "id": "32d140075d",
+          "class_id": "0",
+          "name": "person",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": ""
+        }
+      ]
+    }
+  ]
+}

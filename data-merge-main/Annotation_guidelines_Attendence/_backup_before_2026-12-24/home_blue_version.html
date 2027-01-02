@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workforce Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/home.css?v=2">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3ff"/><stop offset="1" stop-color="#1560f5"/></linearGradient>
+    <linearGradient id="g-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0ff"/></linearGradient>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8bff"/><stop offset="1" stop-color="#0b4fe0"/></linearGradient>
+    <linearGradient id="g-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19d39a"/><stop offset="1" stop-color="#08a873"/></linearGradient>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 1.5a1 1 0 0 1 1 1V4h8V2.500a1 1 0 1 1 2 0V4h1.500A2.5 2.5 0 0 1 22 6.500v13a2.5 2.5 0 0 1-2.5 2.500h-15A2.5 2.5 0 0 1 2 19.500v-13A2.5 2.5 0 0 1 4.5 4H6V2.500a1 1 0 0 1 1-1zM4 9v10.500a.5.5 0 0 0 .5.5h15a.5.5 0 0 0 .5-.5V9zm2 2h3v3H6zm4.5 0h3v3h-3zm4.5 0h3v3h-3zM6 15.500h3v3H6zm4.5 0h3v3h-3zm4.5 0h3v3h-3z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Workforce Hub home">
+    <svg class="logo" viewBox="0 0 96 72" aria-hidden="true">
+      <circle cx="48" cy="11" r="9.5" fill="url(#g-logo)"/>
+      <path d="M2 18h17l12 31 9-24h16l9 24 12-31h17L74 69H57l-9-24-9 24H22z" fill="url(#g-logo)" stroke="url(#g-logo)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M31 49l9-24h16l-8 20-9 24H22z" fill="#0a3fc4" opacity=".45"/>
+    </svg>
+    <span class="brand-tx"><b>Workforce <i>Hub</i></b><small>Annotate &nbsp;&bull;&nbsp; Track &nbsp;&bull;&nbsp; Manage</small></span>
+  </a>
+  <div class="status">
+    <span class="st"><svg class="ic"><use href="#i-cal"/></svg><span id="today"></span></span>
+    <span class="st" id="online" role="status"><i class="dot"></i><span>Checking&hellip;</span></span>
+    <details class="st admin">
+      <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm0 4.500a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.600zM5.5 18.200c.8-2.6 3.3-3.9 6.5-3.900s5.7 1.3 6.5 3.900A9 9 0 0 1 12 21a9 9 0 0 1-6.5-2.800z"/></svg>Admin
+        <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.500L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <nav><a href="/attendance/#admin">Attendance admin login</a><a href="/annotation/">Annotation guidelines</a></nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-img" aria-hidden="true"></div>
+    <h1>Track. <span>Annotate.</span> Excel.</h1>
+    <p>Standardize Annotation. Track Attendance. Monitor Productivity.</p>
+  </section>
+
+  <section class="cards">
+    <article class="card blue">
+      <svg class="wave" viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C120 40 210 75 420 88S560 110 560 110H0z"/><path d="M0 50C160 60 300 95 480 110H0z"/><path d="M640 110C700 95 750 60 800 20V110z"/></svg>
+      <svg class="art" viewBox="0 0 210 190" aria-hidden="true">
+        <g class="disc"><ellipse cx="105" cy="158" rx="102" ry="24" opacity=".25"/><ellipse cx="105" cy="156" rx="82" ry="17" opacity=".6"/><ellipse cx="105" cy="154" rx="62" ry="10"/></g>
+        <path d="M20 32q0-6 6-6h158q6 0 6 6v90q0 8-8 8h-58q-9 0-19 8-10-8-19-8H28q-8 0-8-8z" fill="url(#g-blue)"/>
+        <path d="M28 20q45-8 77 14v98q-32-20-77-13z" fill="url(#g-page)"/><path d="M182 20q-45-8-77 14v98q32-20 77-13z" fill="url(#g-page)"/>
+        <path d="M105 34v98" stroke="#9dbcf2" stroke-width="2"/>
+        <path d="M43 42q26-2 46 8M43 60q26-2 46 8M43 78q26-2 46 8M43 96q26-2 46 8M167 42q-26-2-46 8M167 60q-26-2-46 8M167 78q-26-2-46 8" fill="none" stroke="#5b8fe8" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="164" cy="112" r="36" fill="url(#g-blue)" stroke="#0a2f8f" stroke-width="5"/><path d="M147 113l12 12 23-25" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="rule"></span>
+      <div class="tx"><h2>Annotation Guidelines</h2><p>Learn annotation standards, alert rules and best practices.</p>
+        <a class="go" href="/annotation/">Open Guidelines <svg><use href="#i-arrow"/></svg></a></div>
+    </article>
+
+    <article class="card green">
+      <svg class="wave" viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C120 40 210 75 420 88S560 110 560 110H0z"/><path d="M0 50C160 60 300 95 480 110H0z"/><path d="M640 110C700 95 750 60 800 20V110z"/></svg>
+      <svg class="art" viewBox="0 0 210 190" aria-hidden="true">
+        <g class="disc"><ellipse cx="100" cy="158" rx="98" ry="24" opacity=".25"/><ellipse cx="100" cy="156" rx="80" ry="17" opacity=".6"/><ellipse cx="100" cy="154" rx="60" ry="10"/></g>
+        <rect x="32" y="16" width="118" height="118" rx="12" fill="url(#g-page)"/><path d="M32 46V28q0-12 12-12h94q12 0 12 12v18z" fill="url(#g-green)"/>
+        <rect x="54" y="4" width="12" height="26" rx="6" fill="#6ff0cd"/><rect x="116" y="4" width="12" height="26" rx="6" fill="#6ff0cd"/>
+        <g fill="#8fb3dc"><rect x="50" y="58" width="14" height="13" rx="2"/><rect x="72" y="58" width="14" height="13" rx="2"/><rect x="94" y="58" width="14" height="13" rx="2"/><rect x="116" y="58" width="14" height="13" rx="2"/></g>
+        <g fill="#16b583"><rect x="50" y="80" width="14" height="13" rx="2"/><rect x="72" y="80" width="14" height="13" rx="2"/><rect x="94" y="80" width="14" height="13" rx="2"/><rect x="50" y="102" width="14" height="13" rx="2"/><rect x="72" y="102" width="14" height="13" rx="2"/></g>
+        <circle cx="146" cy="108" r="34" fill="#eefaf6" stroke="#07564a" stroke-width="8"/><path d="M146 88v21l13 9" fill="none" stroke="#07564a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="rule"></span>
+      <div class="tx"><h2>Attendance &amp; Daily Summary</h2><p>View intern attendance and daily annotation counts.</p>
+        <a class="go" href="/attendance/">View Summary <svg><use href="#i-arrow"/></svg></a></div>
+    </article>
+  </section>
+
+  <section class="future" aria-label="Future features, coming soon">
+    <svg class="rocket" viewBox="0 0 48 48" aria-hidden="true"><path fill="#58b8ff" fill-rule="evenodd" d="M45 3C32 2 22 8 16 18l-9 2-5 9 9-1 9 9-1 9 9-5 2-9C40 26 46 16 45 3zM32 12a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/><path fill="#2f8bff" d="M9 32c-4 2-5 7-6 13 6-1 11-2 13-6z"/></svg>
+    <h3>Future Features</h3>
+    <ul>
+      <li title="Coming soon"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 14h5v8H2zM9.5 8h5v14h-5zM17 2h5v20h-5z"/></svg>Reports</li>
+      <li title="Coming soon"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10 1h4l.6 3 2 .9L19.2 3 22 5.800l-1.8 2.6.8 2L24 11v3l-3 .6-.8 2 1.8 2.600L19.2 22l-2.6-1.8-2 .8L14 24h-4l-.6-3-2-.8L4.8 22 2 19.200l1.8-2.6-.8-2L0 14v-3l3-.6.8-2L2 5.8 4.8 3l2.6 1.9 2-.9zM12 8.200a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.400z"/></svg>Settings</li>
+      <li title="Coming soon"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 1h4v10h5l-7 7-7-7h5zM2 20h20v3H2z"/></svg>Export Data</li>
+      <li title="Coming soon"><svg><use href="#i-cal"/></svg>Monthly Overview</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+  // "Tue, 22 Dec 2026"
+  function showDate() {
+    var d = new Date(), D = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    document.getElementById("today").textContent = D[d.getDay()] + ", " + d.getDate() + " " + M[d.getMonth()] + " " + d.getFullYear();
+  }
+  async function checkOnline() {
+    var ok = false, el = document.getElementById("online");
+    try { ok = (await fetch("/attendance/api/admin/me", {cache: "no-store"})).ok; } catch (e) { /* server not reachable */ }
+    el.classList.toggle("on", ok); el.classList.toggle("off", !ok);
+    el.lastElementChild.textContent = ok ? "System Online" : "System Offline";
+  }
+  showDate(); checkOnline(); setInterval(function () { showDate(); checkOnline(); }, 60000);
+  document.addEventListener("click", function (e) { var m = document.querySelector(".admin"); if (!m.contains(e.target)) m.open = false; });
+</script>
+</body>
+</html>

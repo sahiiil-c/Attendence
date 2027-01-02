@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workforce Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* --u scales the whole layout with the window: the design is drawn on a 1670 x 941 canvas. */
+:root{--u:min(100vw/1670,100vh/941);--navy:#0a1a55;--soft:#475378;--g:#079a63;--gd:#0a8a5b;--b:#0b63e5}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{min-height:100vh;color:var(--navy);background:linear-gradient(180deg,#f8faff,#f4f7ff 60%,#fafbff) fixed;font-family:Figtree,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #8ab4f8;outline-offset:3px;border-radius:12px}
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:max(56px,calc(92*var(--u)));padding:0 calc(41*var(--u)) 0 calc(48*var(--u));background:#fbfcff;border-bottom:2px solid #4fc498}
+.brand{display:flex;align-items:center;font-size:max(14px,calc(23*var(--u)));color:#2c3a6b;white-space:nowrap;font-weight:500}
+.brand svg{width:max(34px,calc(61*var(--u)));height:max(34px,calc(61*var(--u)));margin-right:calc(23*var(--u))}
+.brand b{font-size:max(17px,calc(28*var(--u)));font-weight:700;color:var(--navy);letter-spacing:-.02em;padding-right:calc(29*var(--u));margin-right:calc(27*var(--u));border-right:2px solid #a8bce6;line-height:1.3}
+.status{display:flex;align-items:center;font-size:max(12.5px,calc(20*var(--u)));font-weight:600;white-space:nowrap}
+.st{display:flex;align-items:center;gap:calc(13*var(--u))}.st+.st{margin-left:calc(27*var(--u));padding-left:calc(30*var(--u));border-left:2px solid #a8bce6}
+.ic{width:max(19px,calc(32*var(--u)));height:max(19px,calc(32*var(--u)));color:#21479a;flex:none}
+.dot{width:max(11px,calc(21*var(--u)));height:max(11px,calc(21*var(--u)));border-radius:50%;background:#a9b4cc}.on .dot{background:#10a765}.off .dot{background:#e04a3f}
+.admin{position:relative}.st.admin{border:0;padding:0;margin-left:calc(22*var(--u))}
+.admin summary{display:flex;align-items:center;gap:calc(11*var(--u));min-height:max(38px,calc(52*var(--u)));padding:0 calc(16*var(--u)) 0 calc(13*var(--u));border-radius:40px;background:#fff;box-shadow:0 2px 12px #2a4a9a26;cursor:pointer;list-style:none}.admin summary::-webkit-details-marker{display:none}.chev{width:11px}
+.admin nav{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;background:#fff;border:1px solid #d5def3;border-radius:14px;padding:6px;box-shadow:0 14px 34px #1b2f6a2e}
+.admin nav button{display:block;width:100%;text-align:left;padding:11px 13px;border-radius:9px;font-size:15px}.admin nav button:hover{background:#eaf1ff}
+main{padding:0 calc(41*var(--u)) calc(54*var(--u)) calc(40*var(--u))}
+.hero{position:relative;height:calc(344*var(--u));margin:0 calc(-41*var(--u)) 0 calc(-40*var(--u));padding:calc(68*var(--u)) 0 0 calc(55*var(--u))}
+.hero-img{position:absolute;right:0;top:0;bottom:0;width:calc(718*var(--u));background:url(/static/home-hero-light.webp) right top/100% 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%),linear-gradient(0deg,transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 16%),linear-gradient(0deg,transparent,#000 14%);mask-composite:intersect}
+.hero>:not(.hero-img){position:relative}
+h1{font-size:calc(80*var(--u));line-height:1.1;font-weight:800;letter-spacing:-.025em;white-space:nowrap}h1 i{font-style:normal;color:var(--gd)}
+.sub{font-size:calc(60*var(--u));line-height:1.1;font-weight:700;letter-spacing:-.03em;white-space:nowrap;margin-top:calc(-6*var(--u));padding-bottom:.12em;background:linear-gradient(90deg,#0a7a70,#0aa568);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.tag{font-size:calc(28*var(--u));font-weight:500;color:var(--soft);margin-top:calc(12*var(--u))}
+.tag::after{content:"";display:block;width:calc(83*var(--u));height:calc(6*var(--u));border-radius:4px;background:#0ca86c;margin-top:calc(17*var(--u))}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:calc(28*var(--u))}
+.card{position:relative;overflow:hidden;display:flex;min-height:calc(309*var(--u));padding:calc(44*var(--u)) calc(30*var(--u)) calc(28*var(--u)) calc(50*var(--u));border:2px solid;border-radius:calc(34*var(--u));background:linear-gradient(180deg,#fff,#fbfdff);transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px)}
+.blue{border-color:#74aaf7;box-shadow:0 6px 20px #3b7be01f}.green{border-color:#6fd2ab;box-shadow:0 6px 20px #14a86c1f}
+.wave{position:absolute;left:0;bottom:0;width:100%;height:46%}.blue .wave{fill:#4b93ff30}.green .wave{fill:#25bf862c}
+.art{position:relative;width:calc(166*var(--u));height:calc(154*var(--u));flex:none}
+.rule{position:relative;width:2px;height:calc(177*var(--u));flex:none;margin:0 calc(41*var(--u)) 0 calc(27*var(--u))}.blue .rule{background:#6a8fcf}.green .rule{background:#5fb896;margin:0 calc(35*var(--u)) 0 calc(27*var(--u))}
+.tx{position:relative;flex:1;min-width:0;padding-top:calc(8*var(--u))}
+h2{font-size:calc(39*var(--u));line-height:1.2;font-weight:700;letter-spacing:-.025em;white-space:nowrap}.green h2{font-size:calc(35.5*var(--u))}
+.tx p{font-size:calc(25*var(--u));line-height:1.28;font-weight:500;color:var(--soft);margin-top:calc(13*var(--u));max-width:15.5em}.green .tx p{max-width:13em}
+.acts{display:flex;align-items:center;gap:calc(12*var(--u));margin-top:calc(29*var(--u))}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:calc(20*var(--u));height:calc(71*var(--u));padding:0 calc(28*var(--u));border-radius:60px;color:#fff;font-size:calc(24.5*var(--u));font-weight:700;white-space:nowrap;transition:filter .2s}.go:hover{filter:brightness(1.1)}.go:focus-visible{border-radius:60px}
+.go svg{width:calc(26*var(--u));height:calc(26*var(--u))}
+.blue .go{background:linear-gradient(90deg,#0b55dc,#0b74f5);box-shadow:0 6px 16px #0b63e540}.green .go{background:linear-gradient(90deg,#07895a,#08a066);box-shadow:0 6px 16px #079a6340;padding:0 calc(62*var(--u));margin-left:calc(63*var(--u))}
+.alt{height:calc(71*var(--u));padding:0 calc(18*var(--u));border:2px solid #9cc0f6;border-radius:60px;background:#ffffffd9;color:#0b55dc;font-size:calc(21*var(--u));font-weight:600;white-space:nowrap}.alt:hover{background:#eaf2ff}
+.future{display:flex;align-items:center;margin-top:calc(32*var(--u));min-height:calc(109*var(--u));padding:0 calc(34*var(--u));border-radius:calc(28*var(--u));background:#e9effd}
+.rocket{width:calc(56*var(--u));flex:none}
+h3{font-size:calc(27*var(--u));font-weight:600;letter-spacing:-.01em;white-space:nowrap;border-left:2px solid #9fb4e0;margin-left:calc(26*var(--u));padding:calc(8*var(--u)) 0 calc(8*var(--u)) calc(24*var(--u))}
+.future ul{display:flex;flex:1;justify-content:space-around;list-style:none;margin-left:calc(50*var(--u))}
+.future li{display:flex;flex:1 1 auto;justify-content:center;align-items:center;gap:calc(20*var(--u));height:calc(48*var(--u));border-left:2px solid #9fb4e0;font-size:calc(22.5*var(--u));font-weight:600;white-space:nowrap;cursor:default}
+.future li svg{width:calc(37*var(--u));height:calc(37*var(--u));color:#24509f}
+dialog{margin:auto;width:min(420px,calc(100vw - 28px));border:0;border-radius:22px;padding:28px 28px 26px;color:var(--navy);background:#fff;box-shadow:0 24px 70px #0a1a5559}dialog::backdrop{background:#0a1a5573;backdrop-filter:blur(3px)}
+dialog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}dialog h2{font-size:25px}dialog .x{width:36px;height:36px;font-size:25px;line-height:1;border-radius:50%;color:#5a678c}dialog .x:hover{background:#eef2fc}
+dialog .hint{font-size:15px;color:var(--soft);margin-bottom:16px}dialog label{display:block;font-size:14px;font-weight:600;margin-top:13px}
+dialog input{display:block;width:100%;height:46px;margin-top:6px;padding:0 14px;border:1.5px solid #c5d1ec;border-radius:12px;font:500 16px Figtree,"Segoe UI",Arial,sans-serif;color:var(--navy)}dialog input:focus{outline:3px solid #9cc4ff88;border-color:#3f86f0}
+dialog .err{min-height:20px;margin-top:11px;font-size:14px;font-weight:600;color:#c62f25}dialog .sub-btn{width:100%;height:49px;margin-top:7px;border-radius:40px;color:#fff;font-size:17px;font-weight:700}dialog .sub-btn:disabled{opacity:.6;cursor:wait}
+#d-att .sub-btn{background:linear-gradient(90deg,#07895a,#08a066)}#d-ed .sub-btn{background:linear-gradient(90deg,#0b55dc,#0b74f5)}
+@media (max-width:900px){
+  :root{--u:.62px}
+  .top{flex-wrap:wrap;gap:8px 16px;padding:10px 14px}main{padding:0 14px 26px}
+  .hero{height:auto;margin:0 -14px;padding:26px 14px 24px}.hero-img{opacity:.3;width:100%;background-size:cover}h1{font-size:38px}.sub{font-size:25px;white-space:normal;margin-top:0}.tag{font-size:15px;margin-top:6px}
+  .cards{grid-template-columns:1fr;gap:16px}.card{padding:22px 16px;border-radius:20px;min-height:0}.art{width:92px;height:86px}.rule,.green .rule{height:auto;margin:0 16px}.tx{padding:0}h2,.green h2{font-size:20px;white-space:normal}.tx p{font-size:15px;margin-top:6px}
+  .acts{flex-wrap:wrap;gap:10px;margin-top:14px}.go,.green .go{height:44px;font-size:15px;padding:0 20px;gap:9px;margin:0}.green .go{padding:0 30px}.go svg{width:17px;height:17px}.alt{height:44px;font-size:14px;padding:0 16px}
+  .future{flex-wrap:wrap;gap:12px 0;margin-top:16px;padding:16px;border-radius:18px}h3{font-size:17px;margin-left:12px;padding:3px 0 3px 12px}.future ul{flex:none;width:100%;flex-wrap:wrap;justify-content:flex-start;gap:12px 22px;margin:0}.future li{flex:none;height:auto;border:0;font-size:14px;gap:8px}.future li svg{width:20px;height:20px}
+}
+@media (max-width:480px){.brand span{display:none}.brand b{border:0}.status{font-size:12px}.st{gap:6px}.st+.st{margin-left:9px;padding-left:9px}.st.admin{margin-left:10px}.ic{width:17px;height:17px}.admin summary{padding:0 11px}.art{width:74px;height:70px}.rule,.green .rule{margin:0 12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 1.5a1 1 0 0 1 1 1V4h8V2.500a1 1 0 1 1 2 0V4h1.500A2.5 2.5 0 0 1 22 6.500v13a2.5 2.5 0 0 1-2.5 2.500h-15A2.5 2.5 0 0 1 2 19.500v-13A2.5 2.5 0 0 1 4.5 4H6V2.500a1 1 0 0 1 1-1zM4 9v10.500a.5.5 0 0 0 .5.5h15a.5.5 0 0 0 .5-.5V9zm2 2h3v3H6zm4.5 0h3v3h-3zm4.5 0h3v3h-3zM6 15.500h3v3H6zm4.5 0h3v3h-3zm4.5 0h3v3h-3z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Workforce Hub home"><svg viewBox="0 0 61 58" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b7a75"/><stop offset="1" stop-color="#0fa56b"/></linearGradient></defs><rect width="61" height="58" rx="13" fill="url(#lg)"/><circle cx="30.500" cy="18" r="4.500" fill="#fff"/><path d="M14 22l8 19 8.500-15 8.500 15 8-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Workforce Hub</b><span>Annotate &nbsp;&bull;&nbsp; Track &nbsp;&bull;&nbsp; Manage</span></a>
+  <div class="status">
+    <span class="st"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span id="today"></span></span>
+    <span class="st" id="online" role="status"><i class="dot"></i><span>Checking&hellip;</span></span>
+    <details class="st admin"><summary><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#cfe0fb"/><circle cx="16" cy="12" r="6" fill="#12356f"/><path d="M5 27.500q1-8 11-8t11 8A16 16 0 0 1 5 27.500z" fill="#12356f"/></svg>Admin <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500L6 6l4.500-4.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <nav><button type="button" data-login="attendance">Admin login</button><button type="button" data-login="editor">Editor login</button></nav></details>
+  </div>
+</header>
+
+<main>
+  <section class="hero"><div class="hero-img" aria-hidden="true"></div>
+    <h1>Workforce Hub<i>.</i></h1><p class="sub">Smarter Workforce Management.</p><p class="tag">Standardize Annotation. Track Attendance. Monitor Productivity.</p></section>
+
+  <section class="cards">
+    <article class="card blue"><svg class="wave" viewBox="0 0 780 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28C130 40 230 110 400 140H0z"/><path d="M0 44C150 48 250 118 420 140H0z"/><path d="M600 140C680 120 690 20 780 4V140z"/><path d="M620 140C700 130 720 84 780 74V140z"/></svg><svg class="art" viewBox="0 0 166 154" aria-hidden="true"><circle cx="78" cy="76" r="76" fill="#d3e5fd"/><path d="M24 48q0-5 5-5h98q5 0 5 5v64q0 6-6 6H92q-8 0-14 5-6-5-14-5H30q-6 0-6-6z" fill="#0d4fae"/><path d="M34 40q28-5 44 8v66q-18-11-44-7zM122 40q-28-5-44 8v66q18-11 44-7z" fill="#f4f9ff" stroke="#1a7bf0" stroke-width="5" stroke-linejoin="round"/><path d="M46 56q12-1 22 4M46 70q12-1 22 4M46 84q12-1 22 4M110 56q-12-1-22 4M110 70q-12-1-22 4M110 84q-12-1-22 4" fill="none" stroke="#2b86f3" stroke-width="4.5" stroke-linecap="round"/><circle cx="135" cy="121" r="27" fill="#0f7bf2"/><path d="M123 122l8 8 16-17" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rule"></span>
+      <div class="tx"><h2>Annotation Guidelines</h2><p>Learn annotation standards, alert rules and best practices.</p>
+        <div class="acts"><a class="go" href="/annotation/">Open Guidelines <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><button type="button" class="alt" data-login="editor">Editor Login</button></div></div>
+    </article>
+    <article class="card green"><svg class="wave" viewBox="0 0 780 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28C130 40 230 110 400 140H0z"/><path d="M0 44C150 48 250 118 420 140H0z"/><path d="M600 140C680 120 690 20 780 4V140z"/><path d="M620 140C700 130 720 84 780 74V140z"/></svg><svg class="art" viewBox="0 0 166 154" aria-hidden="true"><circle cx="77" cy="76" r="76" fill="#d5f1e4"/><rect x="26" y="32" width="100" height="92" rx="9" fill="#fff"/><path d="M25 54V40q0-9 9-9h84q9 0 9 9v14z" fill="#0b8a59"/><rect x="43" y="23" width="10" height="20" rx="5" fill="#8fdabb"/><rect x="99" y="23" width="10" height="20" rx="5" fill="#8fdabb"/><path fill="#18a970" d="M38 64h14v12H38zM58 64h14v12H58zM78 64h14v12H78zM98 64h14v12H98zM38 81h14v12H38zM58 81h14v12H58zM78 81h14v12H78zM38 98h14v12H38zM58 98h14v12H58z"/><circle cx="130" cy="113" r="29" fill="#f2fbf7" stroke="#0b8f5c" stroke-width="8"/><path d="M130 100v14l9 5" fill="none" stroke="#0b6e49" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rule"></span>
+      <div class="tx"><h2>Attendance &amp; Daily Summary</h2><p>View intern attendance and daily annotation counts.</p>
+        <div class="acts"><button type="button" class="go" data-login="attendance">Login <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+    </article>
+  </section>
+
+  <section class="future" aria-label="Future features"><svg class="rocket" viewBox="0 0 48 48" aria-hidden="true"><path fill="#1b5aa6" d="M16 18l-9 2-5 9 9-1zM30 32l-2 9-9 5 1-9z"/><path fill="#0c9561" fill-rule="evenodd" d="M45 3C32 2 22 8 16 18l-5 10 9 9 10-5C40 26 46 16 45 3zM32 12a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9z"/><path fill="#37b985" d="M9 32c-4 2-5 7-6 13 6-1 11-2 13-6z"/></svg><h3>Future Features</h3>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 14h5v8H2zM9.5 8h5v14h-5zM17 2h5v20h-5z"/></svg>Reports</li>
+      <li><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10 1h4l.6 3 2 .9L19.2 3 22 5.800l-1.8 2.6.8 2L24 11v3l-3 .6-.8 2 1.8 2.600L19.2 22l-2.6-1.8-2 .8L14 24h-4l-.6-3-2-.8L4.8 22 2 19.200l1.8-2.6-.8-2L0 14v-3l3-.6.8-2L2 5.8 4.8 3l2.6 1.9 2-.9zM12 8.200a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.400z"/></svg>Settings</li>
+      <li><svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 1h4v10h5l-7 7-7-7h5zM2 20h20v3H2z"/></svg>Export Data</li>
+      <li><svg><use href="#i-cal"/></svg>Monthly Overview</li>
+    </ul>
+  </section>
+</main>
+
+<dialog id="d-att" aria-labelledby="d-att-t"><header><h2 id="d-att-t">Attendance Login</h2><button type="button" class="x" aria-label="Close">&times;</button></header>
+  <p class="hint">Interns and admin: enter your ID and password. Your own page opens.</p>
+  <form><label>Intern ID or Admin ID<input name="user" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+  <div class="err" role="alert"></div><button class="sub-btn" type="submit">Login</button></form></dialog>
+<dialog id="d-ed" aria-labelledby="d-ed-t"><header><h2 id="d-ed-t">Editor Login</h2><button type="button" class="x" aria-label="Close">&times;</button></header>
+  <p class="hint">Only for editing the guidelines. Viewing needs no login.</p>
+  <form><label>Editor ID<input name="user" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+  <div class="err" role="alert"></div><button class="sub-btn" type="submit">Login</button></form></dialog>
+
+<script>
+  // "Tue, 22 Dec 2026"
+  function showDate() {
+    var d = new Date(), D = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    document.getElementById("today").textContent = D[d.getDay()] + ", " + d.getDate() + " " + M[d.getMonth()] + " " + d.getFullYear();
+  }
+  async function checkOnline() {
+    var ok = false, el = document.getElementById("online");
+    try { ok = (await fetch("/attendance/api/admin/me", {cache: "no-store"})).ok; } catch (e) { /* server not reachable */ }
+    el.classList.toggle("on", ok); el.classList.toggle("off", !ok);
+    el.lastElementChild.textContent = ok ? "System Online" : "System Offline";
+  }
+  showDate(); checkOnline(); setInterval(function () { showDate(); checkOnline(); }, 60000);
+  document.addEventListener("click", function (e) { var m = document.querySelector(".admin"); if (!m.contains(e.target)) m.open = false; });
+
+  /* ---------- login ---------- */
+  var att = document.getElementById("d-att"), ed = document.getElementById("d-ed");
+  function openLogin(d) {
+    document.querySelector(".admin").open = false;
+    d.querySelector("form").reset(); d.querySelector(".err").textContent = "";
+    d.showModal(); d.querySelector("input").focus();
+  }
+  document.querySelectorAll("[data-login]").forEach(function (b) { b.onclick = function () { openLogin(b.dataset.login === "editor" ? ed : att); }; });
+  document.querySelectorAll("dialog .x").forEach(function (b) { b.onclick = function () { b.closest("dialog").close(); }; });
+  function onSubmit(d, send) {
+    d.querySelector("form").onsubmit = async function (e) {
+      e.preventDefault();
+      var msg = d.querySelector(".err"), btn = d.querySelector(".sub-btn"); msg.textContent = ""; btn.disabled = true;
+      try { await send(new FormData(e.target)); }
+      catch (x) { msg.textContent = x instanceof TypeError ? "Cannot reach the server, please try again" : x.message; }
+      btn.disabled = false;
+    };
+  }
+  // interns and the admin use the same form; the server decides which page opens
+  onSubmit(att, async function (f) {
+    var r = await fetch("/attendance/api/login", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: f.get("user"), password: f.get("password")})});
+    var j = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(j.error || "Login failed, please try again");
+    location.href = "/attendance/#session";
+  });
+  onSubmit(ed, async function (f) {
+    var r = await fetch("/annotation/login", {method: "POST", body: new URLSearchParams(f)});
+    if (r.redirected && /\/editor$/.test(new URL(r.url).pathname)) { location.href = "/annotation/editor"; return; }
+    var page = new DOMParser().parseFromString(await r.text(), "text/html"), bad = page.querySelector(".err");
+    if (page.querySelector('[name="confirm"]')) { location.href = "/annotation/login"; return; }   // first-time setup has its own page
+    throw new Error(bad ? bad.textContent.trim() : "Login failed, please try again");
+  });
+</script>
+</body>
+</html>
