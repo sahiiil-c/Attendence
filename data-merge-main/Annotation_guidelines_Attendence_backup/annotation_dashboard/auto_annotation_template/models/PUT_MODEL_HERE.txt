@@ -1,0 +1,1 @@
+Put your model here (for example best.pt). Without one, yolov8n.pt downloads automatically.

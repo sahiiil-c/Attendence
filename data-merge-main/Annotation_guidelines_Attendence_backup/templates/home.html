@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CMS AI Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+    }
+ 
+    body {
+
+      background-color: #080c16;
+
+      color: #e2e8f0;
+
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      min-height: 100vh;
+
+      display: flex;
+
+      flex-direction: column;
+
+      position: relative;
+
+      overflow-x: hidden;
+
+    }
+ 
+    /* Constellation Canvas */
+
+    #bg-canvas {
+
+      position: fixed;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      z-index: 0;
+
+      pointer-events: none;
+
+    }
+ 
+    /* Top Navigation */
+
+    header {
+
+      position: relative;
+
+      z-index: 10;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: flex-start;
+
+      padding: 2.2rem 3rem 1rem 3rem;
+
+    }
+ 
+    .brand-container {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 1.1rem;
+
+    }
+ 
+    .brand-logo {
+
+      width: 48px;
+
+      height: 48px;
+
+      border-radius: 12px;
+
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+
+      border: 1px solid rgba(59, 130, 246, 0.3);
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      font-size: 1.25rem;
+
+      font-weight: 700;
+
+      color: #93c5fd;
+
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+
+    }
+ 
+    .brand-text h1 {
+
+      font-size: 1.35rem;
+
+      font-weight: 700;
+
+      color: #ffffff;
+
+      letter-spacing: -0.01em;
+
+      line-height: 1.2;
+
+    }
+ 
+    .brand-text .subtitle {
+
+      font-size: 0.68rem;
+
+      font-weight: 600;
+
+      letter-spacing: 0.14em;
+
+      color: #60a5fa;
+
+      text-transform: uppercase;
+
+      margin-top: 4px;
+
+    }
+ 
+    /* Main Section */
+
+    main {
+
+      position: relative;
+
+      z-index: 10;
+
+      flex: 1;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 1.5rem 2rem 2rem 2rem;
+
+      max-width: 1180px;
+
+      margin: 0 auto;
+
+      width: 100%;
+
+    }
+ 
+    /* Hero Text */
+
+    .hero-section {
+
+      text-align: center;
+
+      max-width: 760px;
+
+      margin-bottom: 2.5rem;
+
+    }
+ 
+    .hero-title {
+
+      font-size: 1.85rem;
+
+      font-weight: 700;
+
+      color: #ffffff;
+
+      line-height: 1.35;
+
+      margin-bottom: 0.85rem;
+
+      letter-spacing: -0.02em;
+
+    }
+ 
+    .hero-subtitle {
+
+      font-size: 1.05rem;
+
+      color: #94a3b8;
+
+      line-height: 1.65;
+
+      font-weight: 400;
+
+    }
+ 
+    .choose-badge {
+
+      align-self: flex-start;
+
+      margin-left: 2px;
+
+      margin-bottom: 0.85rem;
+
+      font-size: 0.72rem;
+
+      font-weight: 700;
+
+      letter-spacing: 0.18em;
+
+      color: #475569;
+
+      text-transform: uppercase;
+
+    }
+ 
+    /* Dashboard Cards Container */
+
+    .cards-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 2rem;
+
+      width: 100%;
+
+      margin-bottom: 1.75rem;
+
+    }
+ 
+    .portal-card {
+
+      background: rgba(14, 20, 36, 0.75);
+
+      border: 1px solid rgba(40, 56, 85, 0.55);
+
+      border-radius: 20px;
+
+      padding: 2.2rem;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+      backdrop-filter: blur(16px);
+
+      -webkit-backdrop-filter: blur(16px);
+
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      position: relative;
+
+      overflow: hidden;
+
+    }
+ 
+    .portal-card:hover {
+
+      transform: translateY(-4px);
+
+      border-color: rgba(59, 130, 246, 0.45);
+
+      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6), 0 0 20px rgba(59, 130, 246, 0.12);
+
+    }
+ 
+    .card-top {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: flex-start;
+
+      margin-bottom: 1.6rem;
+
+    }
+ 
+    .card-icon {
+
+      width: 52px;
+
+      height: 52px;
+
+      border-radius: 14px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+    }
+ 
+    .icon-annotation {
+
+      background: rgba(30, 58, 138, 0.45);
+
+      color: #93c5fd;
+
+      border: 1px solid rgba(59, 130, 246, 0.25);
+
+    }
+ 
+    .icon-attendance {
+
+      background: rgba(6, 78, 59, 0.45);
+
+      color: #34d399;
+
+      border: 1px solid rgba(16, 185, 129, 0.25);
+
+    }
+ 
+    .card-number {
+
+      font-size: 0.95rem;
+
+      font-weight: 600;
+
+      color: #475569;
+
+      font-variant-numeric: tabular-nums;
+
+    }
+ 
+    .card-title {
+
+      font-size: 1.45rem;
+
+      font-weight: 700;
+
+      color: #ffffff;
+
+      margin-bottom: 0.9rem;
+
+      letter-spacing: -0.01em;
+
+    }
+ 
+    .card-desc {
+
+      font-size: 0.95rem;
+
+      color: #94a3b8;
+
+      line-height: 1.6;
+
+      margin-bottom: 2.2rem;
+
+      min-height: 4.8rem;
+
+    }
+ 
+    .card-link {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 0.5rem;
+
+      font-weight: 600;
+
+      font-size: 0.98rem;
+
+      text-decoration: none;
+
+      transition: all 0.2s ease;
+
+      cursor: pointer;
+
+    }
+ 
+    .link-annotation {
+
+      color: #60a5fa;
+
+    }
+ 
+    .link-annotation:hover {
+
+      color: #93c5fd;
+
+      gap: 0.65rem;
+
+    }
+ 
+    .link-attendance {
+
+      color: #34d399;
+
+    }
+ 
+    .link-attendance:hover {
+
+      color: #6ee7b7;
+
+      gap: 0.65rem;
+
+    }
+ 
+    .switch-hint {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 0.6rem;
+
+      color: #64748b;
+
+      font-size: 0.82rem;
+
+      margin-top: 0.5rem;
+
+    }
+ 
+    .switch-icon {
+
+      font-size: 1rem;
+
+    }
+ 
+    /* Footer */
+
+    footer {
+
+      position: relative;
+
+      z-index: 10;
+
+      border-top: 1px solid rgba(30, 41, 59, 0.5);
+
+      padding: 1.25rem 3rem;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      font-size: 0.8rem;
+
+      color: #64748b;
+
+    }
+ 
+    /* Responsive */
+
+    @media (max-width: 860px) {
+
+      .cards-grid {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      header, footer {
+
+        padding-left: 1.5rem;
+
+        padding-right: 1.5rem;
+
+      }
+
+      .card-desc {
+
+        min-height: auto;
+
+      }
+
+    }
+</style>
+</head>
+<body>
+ 
+  <!-- Dynamic Star Constellation Canvas -->
+<canvas id="bg-canvas"></canvas>
+ 
+  <!-- Header -->
+<header>
+<div class="brand-container">
+<div class="brand-logo">C</div>
+<div class="brand-text">
+<h1>CMS AI Connect</h1>
+<div class="subtitle">INTERN MANAGEMENT &amp; AI ANNOTATION</div>
+</div>
+</div>
+</header>
+ 
+  <!-- Main Content -->
+<main>
+<div class="hero-section">
+<h2 class="hero-title">Track Your Time. Master Your Annotations.</h2>
+<p class="hero-subtitle">
+
+        Everything your team needs to manage internship attendance and follow standardized AI annotation guidelines in one place.
+</p>
+</div>
+ 
+    <div class="choose-badge">Choose a dashboard</div>
+ 
+    <div class="cards-grid">
+<!-- Card 01: Annotation Dashboard -->
+<div class="portal-card">
+<div>
+<div class="card-top">
+<div class="card-icon icon-annotation">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+<circle cx="8.5" cy="8.5" r="1.5"/>
+<polyline points="21 15 16 10 5 21"/>
+</svg>
+</div>
+<span class="card-number">01</span>
+</div>
+<h3 class="card-title">Annotation Dashboard</h3>
+<p class="card-desc">
+
+            Class guidelines, sample images, annotation do's and don'ts, editor tools and Excel export.
+</p>
+</div>
+<div>
+<a href="/annotation/" class="card-link link-annotation">
+
+            Open annotation dashboard
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="7" y1="17" x2="17" y2="7"></line>
+<polyline points="7 7 17 7 17 17"></polyline>
+</svg>
+</a>
+</div>
+</div>
+ 
+      <!-- Card 02: Attendance System -->
+<div class="portal-card">
+<div>
+<div class="card-top">
+<div class="card-icon icon-attendance">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"/>
+<polyline points="12 6 12 12 16 14"/>
+</svg>
+</div>
+<span class="card-number">02</span>
+</div>
+<h3 class="card-title">Attendance System</h3>
+<p class="card-desc">
+
+            Intern attendance, punch in/out, admin controls, holidays, excess balance and CSV/XLSX reports.
+</p>
+</div>
+<div>
+<a href="/attendance/" class="card-link link-attendance">
+
+            Open attendance system
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="7" y1="17" x2="17" y2="7"></line>
+<polyline points="7 7 17 7 17 17"></polyline>
+</svg>
+</a>
+</div>
+</div>
+</div>
+ 
+    <!-- Return hint at the bottom -->
+<div class="switch-hint">
+<span class="switch-icon">&#8646;</span>
+<span>You can return to this welcome page at any time using the dashboard switch.</span>
+</div>
+</main>
+ 
+  <!-- Footer -->
+<footer>
+<div>CMS AI Connect</div>
+<div>Two systems &middot; One entry point</div>
+</footer>
+ 
+  <!-- Constellation background animation script -->
+<script>
+
+    const canvas = document.getElementById('bg-canvas');
+
+    const ctx = canvas.getContext('2d');
+ 
+    let width, height;
+
+    let particles = [];
+ 
+    function resize() {
+
+      width = canvas.width = window.innerWidth;
+
+      height = canvas.height = window.innerHeight;
+
+    }
+
+    window.addEventListener('resize', resize);
+
+    resize();
+ 
+    class Particle {
+
+      constructor() {
+
+        this.x = Math.random() * width;
+
+        this.y = Math.random() * height;
+
+        this.vx = (Math.random() - 0.5) * 0.45;
+
+        this.vy = (Math.random() - 0.5) * 0.45;
+
+        this.radius = Math.random() * 2 + 1.2;
+
+        this.glow = Math.random() > 0.4;
+
+      }
+ 
+      update() {
+
+        this.x += this.vx;
+
+        this.y += this.vy;
+ 
+        if (this.x < 0) this.x = width;
+
+        else if (this.x > width) this.x = 0;
+ 
+        if (this.y < 0) this.y = height;
+
+        else if (this.y > height) this.y = 0;
+
+      }
+ 
+      draw() {
+
+        ctx.beginPath();
+
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+
+        ctx.fillStyle = this.glow ? '#93c5fd' : '#475569';
+
+        ctx.shadowBlur = this.glow ? 8 : 0;
+
+        ctx.shadowColor = '#60a5fa';
+
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+
+      }
+
+    }
+ 
+    const count = Math.min(Math.floor((width * height) / 18000), 75);
+
+    for (let i = 0; i < count; i++) {
+
+      particles.push(new Particle());
+
+    }
+ 
+    function animate() {
+
+      ctx.clearRect(0, 0, width, height);
+ 
+      // Draw constellation lines
+
+      for (let i = 0; i < particles.length; i++) {
+
+        for (let j = i + 1; j < particles.length; j++) {
+
+          const dx = particles[i].x - particles[j].x;
+
+          const dy = particles[i].y - particles[j].y;
+
+          const dist = Math.sqrt(dx * dx + dy * dy);
+ 
+          if (dist < 135) {
+
+            ctx.beginPath();
+
+            ctx.moveTo(particles[i].x, particles[i].y);
+
+            ctx.lineTo(particles[j].x, particles[j].y);
+
+            const alpha = 0.25 * (1 - dist / 135);
+
+            ctx.strokeStyle = `rgba(96, 165, 250, ${alpha})`;
+
+            ctx.lineWidth = 0.85;
+
+            ctx.stroke();
+
+          }
+
+        }
+
+      }
+ 
+      // Draw nodes
+
+      for (let p of particles) {
+
+        p.update();
+
+        p.draw();
+
+      }
+ 
+      requestAnimationFrame(animate);
+
+    }
+ 
+    animate();
+</script>
+</body>
+</html>
+ 

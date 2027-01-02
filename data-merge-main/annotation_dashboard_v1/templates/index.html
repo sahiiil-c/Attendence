@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotation Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>window.EDITOR = {{ editor|tojson }}; window.EDITOR_ID = {{ editor_id|tojson }};</script>
+</head>
+<body class="{{ '' if editor else 'view' }}">
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">A</span>
+    <div>
+      <h1>Annotation Guide</h1>
+      <span class="sub" id="sheetSub">How to label each class, and what to avoid</span>
+    </div>
+  </div>
+  <div class="tools">
+    <a class="btn ghost" href="/">WorkSuite Home</a>
+    <div class="search"><input id="search" type="search" placeholder="Search class or ID" aria-label="Search class or ID"></div>
+    <span class="chip" id="count"></span>
+    <button id="dlBtn" class="btn solid" type="button">Download Excel</button>
+    {% if editor %}
+      <span class="chip who" id="whoChip">Editor: {{ editor_id }}</span>
+      <button id="acctBtn" class="btn ghost" type="button">Account</button>
+      <a class="btn ghost" href="/annotation/">Intern view</a>
+      <a class="btn ghost" href="/annotation/logout">Log out</a>
+    {% else %}
+      <a class="btn ghost" href="/annotation/login">Editor login</a>
+    {% endif %}
+  </div>
+</header>
+
+<div class="legend">
+  <span class="key ok"><i></i>Green: copy this style</span>
+  <span class="key no"><i></i>Red: never do this</span>
+  <span class="hint edit-only">Tip: drag images onto a cell, or hover a cell and press Ctrl+V to paste</span>
+</div>
+
+<main class="sheet-wrap" id="wrap">
+  <table class="sheet">
+    <thead>
+      <tr class="letters"><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+      <tr class="heads">
+        <th>Sr No</th>
+        <th>Class ID</th>
+        <th>Class</th>
+        <th>Sample image</th>
+        <th class="h-ok">How to annotate</th>
+        <th class="h-no">How NOT to annotate</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="addrow edit-only">
+    <button id="addEnd" class="btn solid" type="button">+ Add class row at the end</button>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="Sheets">
+  <div class="tabs" id="tabs"></div>
+  <button id="addSheet" class="tab-add edit-only" type="button" title="Add new sheet" aria-label="Add new sheet">+</button>
+</nav>
+
+<button id="instrBtn" class="instr-tab" type="button">Instructions</button>
+
+<!-- Instructions pop-up -->
+<dialog id="instrDlg" class="dlg wide">
+  <div class="dlg-head">
+    <h2 id="instrTitle">Instructions</h2>
+    <button class="x" id="instrX" type="button" aria-label="Cancel">&times;</button>
+  </div>
+  <div class="dlg-body">
+    <div id="instrBody" class="prose"></div>
+    <textarea id="instrEdit" class="instr-edit" spellcheck="false"></textarea>
+    <p class="muted small">Use "# Heading", "- bullet" and "1. numbered step". One item per line.</p>
+  </div>
+  <div class="dlg-foot">
+    <button id="instrEditBtn" class="btn solid edit-only" type="button">Edit</button>
+    <button id="instrCancel" class="btn ghost" type="button">Cancel</button>
+  </div>
+</dialog>
+
+<!-- Simple one-field dialog (rename, new row, file name) -->
+<dialog id="askDlg" class="dlg">
+  <form method="dialog">
+    <div class="dlg-head"><h2 id="askTitle"></h2></div>
+    <div class="dlg-body"><input id="askInput" class="field" autocomplete="off"></div>
+    <div class="dlg-foot">
+      <button type="button" class="btn ghost" id="askCancel">Cancel</button>
+      <button type="submit" value="ok" class="btn solid" id="askOk">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- New sheet: choose classes -->
+<dialog id="newDlg" class="dlg wide">
+  <form id="newForm" method="dialog">
+    <div class="dlg-head"><h2>New sheet</h2><button class="x" id="newX" type="button" aria-label="Cancel">&times;</button></div>
+    <div class="dlg-body">
+      <label class="lbl" for="newName">Sheet name</label>
+      <input id="newName" class="field" autocomplete="off" placeholder="e.g. PNB">
+      <div class="pick-head">
+        <span class="lbl">Select the classes for this sheet</span>
+        <span class="pick-tools">
+          <span class="chip" id="newCount">0 selected</span>
+          <button type="button" class="rt" id="newAll">Select all</button>
+          <button type="button" class="rt" id="newNone">Clear</button>
+        </span>
+      </div>
+      <div class="cls-grid" id="newGrid"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn ghost" id="newCancel">Cancel</button>
+      <button type="submit" class="btn solid">Create sheet</button>
+    </div>
+  </form>
+</dialog>
+
+{% if editor %}
+<!-- Change editor ID / password -->
+<dialog id="acctDlg" class="dlg">
+  <form id="acctForm" method="dialog">
+    <div class="dlg-head"><h2>Editor account</h2><button class="x" id="acctX" type="button" aria-label="Cancel">&times;</button></div>
+    <div class="dlg-body stack">
+      <label class="lbl">Editor ID<input id="acctId" class="field" autocomplete="username"></label>
+      <label class="lbl">New password <span class="muted">(leave blank to keep the current one)</span>
+        <input id="acctNew" type="password" class="field" autocomplete="new-password"></label>
+      <label class="lbl">Confirm new password
+        <input id="acctConf" type="password" class="field" autocomplete="new-password"></label>
+      <label class="lbl">Current password <span class="muted">(required)</span>
+        <input id="acctCur" type="password" class="field" autocomplete="current-password"></label>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn ghost" id="acctCancel">Cancel</button>
+      <button type="submit" class="btn solid">Save changes</button>
+    </div>
+  </form>
+</dialog>
+{% endif %}
+
+<!-- Image viewer with zoom -->
+<div id="lightbox" class="lightbox" hidden>
+  <div class="lb-bar">
+    <span id="lbCaption" class="lb-cap"></span>
+    <div class="lb-btns">
+      <button id="lbOut" type="button" aria-label="Zoom out" title="Zoom out (-)">&minus;</button>
+      <span id="lbPct" class="lb-pct">100%</span>
+      <button id="lbIn" type="button" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      <button id="lbReset" type="button" title="Reset (0)">Reset</button>
+      <button id="lbClose" type="button" aria-label="Close" title="Close (Esc)">&times;</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt="" draggable="false"></div>
+  <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous image">&lsaquo;</button>
+  <button class="lb-nav next" id="lbNext" type="button" aria-label="Next image">&rsaquo;</button>
+  <div class="lb-help">Scroll or +/- to zoom &middot; drag to move &middot; double-click to toggle zoom</div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="picker" accept="image/*" multiple hidden>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

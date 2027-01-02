@@ -1,0 +1,1434 @@
+{
+  "sheets": [
+    {
+      "id": "701e00a0",
+      "name": "UBI",
+      "instructions": "# Before you start\n1. Pick your sheet (UBI, SBI ...) from the tabs at the bottom of the screen.\n2. Find the class in the table. The green column shows the correct way to draw the box. The red column shows common mistakes.\n3. Click any image to zoom in and compare it with your own work.\n\n# General rules\n- Draw the box tightly around the visible part of the object.\n- Annotate every object of the listed classes, even if it is small or partly hidden.\n- Never merge two objects into one box.\n- Use \"others\" only when no listed class fits.\n\n# Before you submit\n- Re-check every frame for missed objects.\n- Ask your lead if you are unsure. Do not guess.",
+      "classes": [
+        {
+          "id": "194765071b",
+          "name": "person",
+          "sample": [],
+          "do": [
+            {
+              "file": "194765071b_do_be120d8e.png",
+              "desc": "1)Annotate each and every person in the image\n2)don't miss any one of person"
+            },
+            {
+              "file": "194765071b_do_b76624bf.png",
+              "desc": "Annotate the person till knee "
+            },
+            {
+              "file": "194765071b_do_94312da1.png",
+              "desc": ""
+            }
+          ],
+          "dont": [
+            {
+              "file": "194765071b_dont_ab05a2e3.png",
+              "desc": "Align the bonding box properly"
+            },
+            {
+              "file": "194765071b_dont_df18f03d.png",
+              "desc": "Don't leave extra space"
+            }
+          ],
+          "do_note": "Represents any visible human body, whether standing, sitting, walking, or partially occluded.\n\nHow to Annotate (Do's):\n\nDraw a single tight bounding box covering the entire visible body (from the very top of the head/helmet down to the lowest visible limb/foot.\n\nIf the person is sitting behind a desk or partition, cover from the top of the head down to where the desk cuts them off.\n\nKeep box margins flush with the person’s outer edges; minimize empty background space.",
+          "dont_note": "How NOT to Annotate (Don'ts):\n\nDo not crop arbitrarily: Avoid cutting off visible arms, shoulders, or legs when they clearly belong to the person.   \n\nDo not include furniture/objects: Do not expand the box to encompass office chairs, computer monitors, or counters unless they overlap within the body silhouette.   \n\nDo not hallucinate hidden body parts: If the lower body is hidden behind a desk, end the bounding box at the desk line rather than guessing where the feet are.",
+          "class_id": "0"
+        },
+        {
+          "id": "e7a69917f2",
+          "name": "helmet",
+          "sample": [],
+          "do": [
+            {
+              "file": "e7a69917f2_do_f4303d1b.png",
+              "desc": "1)if possible proper align bounding box of helmet with person\n2)include helmet transparent glass also \n3)only annotated that helmet those are wearing by person"
+            },
+            {
+              "file": "e7a69917f2_do_cb047179.png",
+              "desc": "in this scene person wearing helmet on his head take helmet including full face also"
+            }
+          ],
+          "dont": [
+            {
+              "file": "e7a69917f2_dont_bf5bf8b7.png",
+              "desc": "Align helmet bonding box with person properly"
+            },
+            {
+              "file": "e7a69917f2_dont_e21aa10e.png",
+              "desc": "Don't take only helmet take face also"
+            },
+            {
+              "file": "e7a69917f2_dont_b9750fad.png",
+              "desc": "1)Don't annotate the helmet kept aside"
+            }
+          ],
+          "do_note": "How to annotate:\n\nDraw the box closely around the outer edge of the helmet while it is being worn.   \n\nInclude the full shell, visor shield, and chin guard.",
+          "dont_note": "How NOT to annotate:\n\nDo NOT annotate helmets kept aside on a chair, table, or counter.\n\nDo not extend the box downward into the neck or chest.   \n\nDo not label normal caps, beanies, or hair as helmets.   \n\nDo not add a face uncover box if the face is hidden behind a full helmet.",
+          "class_id": "1"
+        },
+        {
+          "id": "e15a41ed94",
+          "name": "face_uncover",
+          "sample": [],
+          "do": [
+            {
+              "file": "e15a41ed94_do_e6b2aa0f.png",
+              "desc": "Align person and face uncover boundary properly"
+            },
+            {
+              "file": "e15a41ed94_do_c8074652.png",
+              "desc": "Properly align the face uncover class with person class "
+            }
+          ],
+          "dont": [
+            {
+              "file": "e15a41ed94_dont_21b8d567.png",
+              "desc": "Align the face properly and take full face"
+            }
+          ],
+          "do_note": "How to annotate:\n\nDraw a tight box from the top of the hair/forehead down to the bottom of the chin.   \n\nAnnotate this whenever the eyes, nose, or head shape are uncovered.   \n\nThis box sits inside the bigger person box.",
+          "dont_note": "How NOT to annotate:\n\nDo not label faces covered by a full-face helmet,masks,scarf,pagdi.   \n\nDo not drag the box down past the chin into the neck or shirt collar.   \n\nDo not make the box too wide into the shoulders.",
+          "class_id": "2"
+        },
+        {
+          "id": "75186a53ae",
+          "name": "pagdi",
+          "sample": [],
+          "do": [
+            {
+              "file": "75186a53ae_do_e3e519ab.png",
+              "desc": "1)annotated as given in image\n2)any religious cap considers as pagri"
+            },
+            {
+              "file": "75186a53ae_do_1f42970b.png",
+              "desc": "Align the image properly , take full face in pagdi"
+            }
+          ],
+          "dont": [
+            {
+              "file": "75186a53ae_dont_81514630.png",
+              "desc": "Don't take only pagdi take full face "
+            }
+          ],
+          "do_note": "What it is: \nOnly traditional, cultural, or religious head covering worn on a person’s head (such as a turban, dastar, pagdi, prayer cap.   \n\nHow to annotate (Do's):\n\nAlign the bounding box tightly: Ensure the box is properly aligned with the outer edges of the headwear and head without unnecessary margins.   \n\nInclude the full head and face: Draw the bounding box to capture the entire head region, including the full face and the turban/cap together from the top of the headwear down to the chin.  \n\n Keep inside person: Ensure this bounding box is nested properly inside the main person",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo not crop the face: Do not cut off the lower face, chin, or jawline.   \n\nDo not extend into the neck or shoulders: Stop right at the chin/jawline; do not pull the box down into the neck, collar, or chest.   \n\nDo not misalign the box: Avoid tilted, loose, or offset boxes that capture excessive background space.   \n\nDo not confuse with helmet: Motorbike helmets and safety hard hats belong strictly to the helmet class",
+          "class_id": "3"
+        },
+        {
+          "id": "3ffecb2261",
+          "name": "fire",
+          "sample": [],
+          "do": [
+            {
+              "file": "3ffecb2261_do_b78d8878.png",
+              "desc": "1)Annotated as per given image for black and white image"
+            },
+            {
+              "file": "3ffecb2261_do_cc7f7c68.png",
+              "desc": "can annotated two fires as per in given images"
+            }
+          ],
+          "dont": [
+            {
+              "file": "3ffecb2261_dont_b05e4637.png",
+              "desc": "1)Not to consider light as fire \n2)ask to senior don't consider "
+            },
+            {
+              "file": "3ffecb2261_dont_b57879d5.png",
+              "desc": "Do not consider vehicle lights as fire class "
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight bounding box closely around the actual flame body\n\nReal, active open flames and combustions (e.g., lit paper, matches, burning cloth, or structure fires).",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDO NOT annotate system or battery lights: LED indicators, server lights, UPS status lights, tubes, and emergency lamps are not fire.   \n\nDO NOT annotate vehicle lights: Headlights, taillights, brake lights, indicators, or illuminated reflectors must never be labeled as fire.  \n\n Do not annotate light glare / lens flare: Do not stretch the bounding box into the glow, ambient illumination, reflections on clothing, or camera flares surrounding the flame.   ",
+          "class_id": "4"
+        },
+        {
+          "id": "08bf26d80a",
+          "name": "weapon",
+          "sample": [],
+          "do": [
+            {
+              "file": "08bf26d80a_do_f62a3b3e.png",
+              "desc": "Take full weapon in bonding box."
+            },
+            {
+              "file": "08bf26d80a_do_acab1fcb.png",
+              "desc": ""
+            }
+          ],
+          "dont": [
+            {
+              "file": "08bf26d80a_dont_42e1aab6.png",
+              "desc": "don't leave extra spaces "
+            },
+            {
+              "file": "08bf26d80a_dont_26eb38d8.png",
+              "desc": "Don't make multiple bonding boxes "
+            }
+          ],
+          "do_note": "\nHow to annotate (Do's):\n\nDraw a tight box around the entire visible weapon (blade, barrel, and handle).\n\nAnnotate weapons whether someone is holding them or they are lying on a table or floor.\n\nIf partially covered by hands or clothing, box only the visible parts",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo not include the person's hand, fingers, or wrist inside the box.\n\nDo not label phones, wallets, remotes, or pens as weapons.\n\nDo not guess hidden parts of a weapon inside a pocket or holster.",
+          "class_id": "5"
+        },
+        {
+          "id": "202f19f91a",
+          "name": "knife",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "6"
+        },
+        {
+          "id": "7977490389",
+          "name": "UPS",
+          "sample": [],
+          "do": [
+            {
+              "file": "7977490389_do_5a868c38.png",
+              "desc": "1)Take entire ups box edge to edge."
+            },
+            {
+              "file": "7977490389_do_d7b6f8fe.png",
+              "desc": "In black and white ups looks like this "
+            }
+          ],
+          "dont": [
+            {
+              "file": "7977490389_dont_49f22621.png",
+              "desc": "1)Do not crop the ups bonding box. \n2) don't confuse in ups and cpu"
+            },
+            {
+              "file": "7977490389_dont_56feb492.png",
+              "desc": "Take entire ups ."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight box around the full outer casing/cabinet of the UPS unit.\n\nIf the UPS unit sits in a server rack, under a desk, or in an electrical corner, enclose all visible front and side panels.\n\nIf partially blocked by cables or furniture, box only the visible structure of the unit.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo not label normal PC CPU cabinets or desktop towers as ups.\n\nDo not include loose power cables, floor strips, or background walls inside the box.\n\nDo not guess hidden sections if the unit is partially placed behind a cabinet or desk",
+          "class_id": "7"
+        },
+        {
+          "id": "cde39f0391",
+          "name": "Cylinder",
+          "sample": [],
+          "do": [
+            {
+              "file": "cde39f0391_do_4461f202.png",
+              "desc": "Take cylinder also include pipe."
+            },
+            {
+              "file": "cde39f0391_do_9ad5f824.png",
+              "desc": "If some part of cylinder having more background space, annotate the remaining part.   "
+            }
+          ],
+          "dont": [
+            {
+              "file": "cde39f0391_dont_fcccf604.png",
+              "desc": "Don't take access space."
+            },
+            {
+              "file": "cde39f0391_dont_7fe2c1da.png",
+              "desc": "Not to take the part which contain more background space."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw the bounding box strictly around the dense, solid body of the fire extinguisher.\n\nIf protruding sections (such as an extended hose, loose horn, or hanging strap) create large empty background areas, leave that part out and annotate only the solid main cylinder body.\n\nKeep the box tight flush against the visible edges of the tank to minimize background clutter.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate water jars or water bottles.\n\nDo NOT expand the box to capture loose hoses, handles, or thin nozzles if it creates extra background space.\n\nDo not include wall brackets, signs, or shadows in the box.",
+          "class_id": "8"
+        },
+        {
+          "id": "ccf65a22f1",
+          "name": "bags",
+          "sample": [],
+          "do": [
+            {
+              "file": "ccf65a22f1_do_e885778c.png",
+              "desc": "Annotate full bag including the bag strips."
+            },
+            {
+              "file": "ccf65a22f1_do_3b3992c7.png",
+              "desc": "Take complete bag when visible."
+            }
+          ],
+          "dont": [
+            {
+              "file": "ccf65a22f1_dont_563f0317.png",
+              "desc": "Don't take if not visible completely."
+            },
+            {
+              "file": "ccf65a22f1_dont_b537f307.png",
+              "desc": "Take full bag with the strips including."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight box enclosing the main solid body of the bag.\n\nAnnotate bags whether a person is carrying them or they are kept aside on a chair, table, or floor.\n\nIf partially covered by a person’s body or furniture, box only the visible portion of the bag.\n",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate ladies' handbags/purses.\n\nDo NOT annotate small wallets or clutches.\n\nDo NOT annotate light tote bags, polythene covers, or thin shopping carry bags.\n\nDo not stretch the bounding box to include loose hanging straps if they add extra empty background space.\n",
+          "class_id": "9"
+        },
+        {
+          "id": "d4df4221c4",
+          "name": "Handbags",
+          "sample": [],
+          "do": [
+            {
+              "file": "d4df4221c4_do_a133ba5a.png",
+              "desc": "Annotate only the handbag, Not the entire handbag "
+            },
+            {
+              "file": "d4df4221c4_do_15caa75c.png",
+              "desc": "Take complete handbag "
+            }
+          ],
+          "dont": [
+            {
+              "file": "d4df4221c4_dont_3ed3d5ec.png",
+              "desc": "Do not take the strip of handbag as i contain more background space "
+            },
+            {
+              "file": "d4df4221c4_dont_594a57b7.png",
+              "desc": "Take entire handbag "
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight box enclosing the main solid pouch/body of the purse or tote bag.\n\nAnnotate whether carried on the shoulder, held in hand, or placed on a table/counter.\n\nIf partially covered by hands or clothing, annotate only the visible portion of the handbag",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate regular backpacks, duffle bags, or travel bags (these belong strictly to bags).\n\nDo NOT annotate small wallets, clutches, or money pouches.\n\nDo not stretch the bounding box over long, loose shoulder straps if it creates excess empty background space.",
+          "class_id": "10"
+        },
+        {
+          "id": "dc33ab52c9",
+          "name": "Suitcase",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "11"
+        },
+        {
+          "id": "627c527097",
+          "name": "cartons",
+          "sample": [],
+          "do": [
+            {
+              "file": "627c527097_do_0823e37f.png",
+              "desc": "Annotate brown cardboard box as cartons."
+            },
+            {
+              "file": "627c527097_do_60a56359.png",
+              "desc": "Make different boxes for the each cartons."
+            }
+          ],
+          "dont": [
+            {
+              "file": "627c527097_dont_0a8d88d5.png",
+              "desc": "Not to take multiple boxes."
+            },
+            {
+              "file": "627c527097_dont_150d771e.png",
+              "desc": "Wooden box not to label as cartoon."
+            },
+            {
+              "file": "627c527097_dont_7211ba22.png",
+              "desc": "Not to take steel boxes as cartons."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight rectangular box enclosing the full visible outer structure of the brown cardboard box .\n\nAnnotate boxes whether they are stacked, placed on the floor, or kept on a table/counter.\n\nIf partially blocked by people, furniture, or other boxes, annotate only the visible portion.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate steel boxes or metal trunks.\n\nDo NOT annotate wooden boxes, crates, or pallets.\n\nDo not merge multiple stacked boxes into one large box; annotate each eligible cardboard box individually.\n\nDo not include floor areas, walls, or open table tops inside the bounding box.",
+          "class_id": "12"
+        },
+        {
+          "id": "4aca47e4c5",
+          "name": "Batteries",
+          "sample": [],
+          "do": [
+            {
+              "file": "4aca47e4c5_do_e016550c.png",
+              "desc": "Annotate the batteries completely."
+            }
+          ],
+          "dont": [
+            {
+              "file": "4aca47e4c5_dont_0f8a0846.png",
+              "desc": "Don't annotate the batteries individually "
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a single bounding box enclosing multiple connected/grouped batteries together on the rack, stand, or floor.\n\nEnclose the entire cluster or battery bank unit in one combined boundary rather than separating them into single pieces.\n\nInclude visible battery tops and terminals snugly within the boundary.\n\nIf partially occluded by stands or cabinets, frame the full visible group.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT draw individual bounding boxes for each separate battery block when they are placed or racked together.\n\nDo NOT annotate the UPS or inverter processing unit itself (those belong to ups).\n\nDo not stretch the bounding box to capture long loose wires, cables running across the floor, or the empty rack frame.",
+          "class_id": "13"
+        },
+        {
+          "id": "90d8c3abb4",
+          "name": "mask",
+          "sample": [],
+          "do": [
+            {
+              "file": "90d8c3abb4_do_4190d194.png",
+              "desc": "Annotate full face with mask."
+            }
+          ],
+          "dont": [
+            {
+              "file": "90d8c3abb4_dont_6814540a.png",
+              "desc": "Not to annotate only mask ."
+            },
+            {
+              "file": "90d8c3abb4_dont_27d5cca9.png",
+              "desc": "Don't label if the person having the mask full cover.\n(MARKED IT AS FACE_UNCOVER)"
+            }
+          ],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "14"
+        },
+        {
+          "id": "56ad46020e",
+          "name": "burka",
+          "sample": [],
+          "do": [
+            {
+              "file": "56ad46020e_do_581c7c74.png",
+              "desc": "If a person in a burka wears a helmet, draw a separate helmet box inside the burka box."
+            },
+            {
+              "file": "56ad46020e_do_8864d356.png",
+              "desc": "Annotate complete burka. "
+            }
+          ],
+          "dont": [
+            {
+              "file": "56ad46020e_dont_74444587.png",
+              "desc": "This is not a burka annotate it as person and scarf "
+            },
+            {
+              "file": "56ad46020e_dont_76c89c90.png",
+              "desc": "Not to crop the burka take full burka visibl"
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight bounding box around the entire visible burka from the top of the head down to the hemline or feet.\n\nAnnotate the entire clothed silhouette under the burka class instead of using person.\n\nHelmet on burka: If the person wearing a burka is also wearing a helmet, draw a separate helmet box around the helmet (nested inside the burka box).",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate a person box for someone wearing a full burka (label them as burka instead).\n\nDo NOT annotate face uncover if the face is veiled, masked, or covered. \n\nDo not leave out the helmet if one is being worn over or with the burka. \n\nDo not expand the box into surrounding floor space or background walls",
+          "class_id": "15"
+        },
+        {
+          "id": "388b3c6f5e",
+          "name": "cap",
+          "sample": [],
+          "do": [
+            {
+              "file": "388b3c6f5e_do_3f4d0785.png",
+              "desc": "Cap on person align align both the bonding box properly."
+            }
+          ],
+          "dont": [
+            {
+              "file": "388b3c6f5e_dont_74f12783.png",
+              "desc": "Annotate complete face with cap till chin."
+            }
+          ],
+          "do_note": "How to annotate (Do's):\n\nDraw a tight box enclosing the entire cap, including the front brim/visor and the crown.\n\nAnnotate caps worn on a person's head (nested inside the person box).   \n\nAlign the box neatly to stop right at the headband/forehead line without capturing extra background space",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate religious caps, turbans, or prayer topis (these belong strictly to pagdi).   \n\nDo NOT annotate motorbike or industrial safety helmets (these belong strictly to helmet).  \n\nDo not drag the box downward over the face, eyes, or neck.   \n\nDo not annotate caps kept aside on tables, chairs, or hooks.",
+          "class_id": "16"
+        },
+        {
+          "id": "119ea0f3b3",
+          "name": "scarf",
+          "sample": [],
+          "do": [
+            {
+              "file": "119ea0f3b3_do_7ba48cc6.png",
+              "desc": "Take full scarf till shoulder."
+            }
+          ],
+          "dont": [
+            {
+              "file": "119ea0f3b3_dont_1a49feb0.png",
+              "desc": "Don't take that much bounding box up to shoulder it enough"
+            }
+          ],
+          "do_note": "How to annotate (Do's)\n\nDraw a tight bounding box enclosing the main visible portion of the worn scarf.Annotate the scarf worn on a person (nested inside the person box).   \n\nIf partially covered by clothing or jackets, box only the visible fabric area.",
+          "dont_note": "How NOT to annotate (Don'ts):\n\nDo NOT annotate full burkas or abayas (these belong strictly to burka).\n\nDo NOT annotate religious turbans or pagdis (these belong strictly to pagdi).\n\nDo not stretch the bounding box to capture long, thin loose ends hanging far down if they create large empty background spaces.\n\nDo not annotate unworn scarves kept aside on racks, chairs, or tables.",
+          "class_id": "17"
+        },
+        {
+          "id": "bb02ab382a",
+          "name": "others",
+          "sample": [],
+          "do": [
+            {
+              "file": "bb02ab382a_do_96324f5f.png",
+              "desc": "1)apart form including class for head or facecover consider it as other for it head and person"
+            }
+          ],
+          "dont": [
+            {
+              "file": "bb02ab382a_dont_5884c43b.png",
+              "desc": "dont annotated full person as other"
+            }
+          ],
+          "do_note": "",
+          "dont_note": "",
+          "class_id": "18"
+        }
+      ],
+      "columns": [
+        {
+          "key": "do",
+          "name": "How to annotate",
+          "tone": "ok",
+          "kind": "full"
+        },
+        {
+          "key": "dont",
+          "name": "How NOT to annotate",
+          "tone": "no",
+          "kind": "full"
+        }
+      ],
+      "classes_txt": "",
+      "folders": []
+    },
+    {
+      "id": "6577ce8d",
+      "name": "Vijaya",
+      "instructions": "# Before you start\n1. Pick your sheet (UBI, SBI ...) from the tabs at the bottom of the screen.\n2. Find the class in the table. The green column shows the correct way to draw the box. The red column shows common mistakes.\n3. Click any image to zoom in. Use the mouse wheel or the + / - buttons to zoom.\n\n# General rules\n- Draw the box tightly around the visible part of the object.\n- Annotate every object of the listed classes, even if it is small or partly hidden.\n- Never merge two objects into one box.\n- Use \"others\" only when no listed class fits.\n\n# Before you submit\n- Re-check every frame for missed objects.\n- Ask your lead if you are unsure. Do not guess.",
+      "classes": [
+        {
+          "id": "287cad6b60",
+          "class_id": "0",
+          "name": "open",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "Do not consider this class till further instruction "
+        },
+        {
+          "id": "2dc15d522f",
+          "class_id": "1",
+          "name": "semi_open",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "Do not consider this class till further instruction "
+        },
+        {
+          "id": "be8b834479",
+          "class_id": "2",
+          "name": "close",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "Do not consider this class till further instruction "
+        },
+        {
+          "id": "20404b3b69",
+          "class_id": "3",
+          "name": "person",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [
+            {
+              "file": "20404b3b69_c149710_3a93eb05.png",
+              "desc": ""
+            },
+            {
+              "file": "20404b3b69_c149710_f7fd34a8.png",
+              "desc": ""
+            }
+          ],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "person with clothes other than uniform."
+        },
+        {
+          "id": "c846d9a01b",
+          "class_id": "4",
+          "name": "security_guard_black",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": ""
+        },
+        {
+          "id": "91b27cf7ac",
+          "class_id": "5",
+          "name": "uniform_green_apron",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [
+            {
+              "file": "91b27cf7ac_c149710_762a055f.png",
+              "desc": ""
+            },
+            {
+              "file": "91b27cf7ac_c149710_f1e0a8d5.png",
+              "desc": ""
+            }
+          ],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "Male or women wearing green apron or green shirt."
+        },
+        {
+          "id": "4364749606",
+          "class_id": "6",
+          "name": "uniform_blue_men",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [
+            {
+              "file": "4364749606_c149710_641994c0.png",
+              "desc": ""
+            }
+          ],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "Men wearing blue shirt uniform."
+        },
+        {
+          "id": "1685f8a666",
+          "class_id": "7",
+          "name": "uniform_blue_women",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [
+            {
+              "file": "1685f8a666_c149710_db0e66a2.png",
+              "desc": ""
+            }
+          ],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "Women wearing blue shirt uniform."
+        },
+        {
+          "id": "3b371591e2",
+          "class_id": "8",
+          "name": "uniform_light_blue",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "Do not consider this class till further instruction "
+        },
+        {
+          "id": "d2f0a79260",
+          "class_id": "9",
+          "name": "other_uniform",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [
+            {
+              "file": "d2f0a79260_c149710_8ce85ca9.png",
+              "desc": ""
+            },
+            {
+              "file": "d2f0a79260_c149710_42c0b5b0.png",
+              "desc": ""
+            }
+          ],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "consider this as the other uniforms while annotation \n1- person with coat"
+        },
+        {
+          "id": "8dcce61f5c",
+          "class_id": "10",
+          "name": "uniform_blue_apron",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [
+            {
+              "file": "8dcce61f5c_c149710_9cb451e8.png",
+              "desc": ""
+            }
+          ],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "Person with blue uniform."
+        },
+        {
+          "id": "26168e4013",
+          "class_id": "11",
+          "name": "security_guard_blue",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [
+            {
+              "file": "26168e4013_c149710_710686c1.png",
+              "desc": ""
+            }
+          ],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "person wearing security guard blue uniform."
+        },
+        {
+          "id": "c55d1039a8",
+          "class_id": "12",
+          "name": "cleaning_staff",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [
+            {
+              "file": "c55d1039a8_c149710_98eba8d5.png",
+              "desc": ""
+            },
+            {
+              "file": "c55d1039a8_c149710_2740e95c.png",
+              "desc": ""
+            },
+            {
+              "file": "c55d1039a8_c149710_9bea4eb3.png",
+              "desc": ""
+            }
+          ],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "person with cleaning staff uniform."
+        },
+        {
+          "id": "1f2428e51f",
+          "class_id": "13",
+          "name": "blue_panjabi_dress",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [
+            {
+              "file": "1f2428e51f_c149710_2e7687ac.png",
+              "desc": ""
+            }
+          ],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "women with blue panjabi dress."
+        },
+        {
+          "id": "e27fd475a9",
+          "class_id": "14",
+          "name": "partial_blue",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "annotate only the employee, who wears burka or scarf in green blue "
+        },
+        {
+          "id": "a12675528e",
+          "class_id": "15",
+          "name": "partial_green",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "c149710": [
+            {
+              "file": "a12675528e_c149710_5d82bc34.png",
+              "desc": ""
+            }
+          ],
+          "c149710_note": "",
+          "c5b0e6f": [],
+          "c5b0e6f_note": "annotate only the employee, who wears burka or scarf in green uniform "
+        }
+      ],
+      "columns": [
+        {
+          "key": "c149710",
+          "name": "IMAGE ONLY",
+          "tone": "orange",
+          "kind": "images"
+        },
+        {
+          "key": "c5b0e6f",
+          "name": "description",
+          "tone": "purple",
+          "kind": "text"
+        }
+      ],
+      "classes_txt": "open\nsemi_open\nclose\nperson\nsecurity_guard_black\nuniform_green_apron\nuniform_blue_men\nuniform_blue_women\nuniform_light_blue\nother_uniform\nuniform_blue_apron\nsecurity_guard_blue\ncleaning_staff\nblue_panjabi_dress\n",
+      "folders": []
+    },
+    {
+      "id": "c779bda1",
+      "name": "MAHINDRA",
+      "instructions": "Before You Start\n\n\nOpen the Loading Dock / Logistics sheet from the tabs at the bottom of the screen.\n\nFind the class in the table—the green column shows the correct way to draw the box, and the red column shows common mistakes.\n\nClick any image to zoom in, and use the mouse wheel or the + / - buttons to adjust the zoom.\n\n\nGeneral Rules\n\n\nDraw the bounding box tightly around the visible part of the object.\n\nAnnotate every object of the listed classes, even if it is small, partly hidden, or far away in the background.\n\nNever merge two separate objects into one box.\n\nUse \"others\" only when no listed class fits.\n\n\nClass Guidelines (For This Sheet)\n\n\nppe_black_green: Label workers wearing a black uniform with high-visibility green stripes or vest. Do not confuse this with ppe_green, which is only for fully green outfits.\n\nppe_yellow: Label workers wearing a yellow high-visibility vest or shirt, drawing the box tightly around the entire person.\n\nppe_harness: Label workers wearing safety harness straps over their shoulders and torso, drawing the box around the entire person.\n\ndock_open (or open_dock): Label loading dock doors when the shutter is raised and the bay is open, drawing the box around the entire open doorway frame.\n\nshutter_close: Label loading dock gates when the rolling shutter is completely pulled down and closed, drawing the box tightly around the closed shutter area from top to bottom.\n\nshutter_open_with_truck: Label the entire dock doorway when the shutter is open and a truck is visible at the bay. Do not confuse this with truck.\n\ntruck: Label tightly around every visible truck or container parked at or outside the loading bays, including any trucks that are partially visible or farther away in the background.\n\nfire & smoke: Hold off on annotating these two classes for now until reference images and guidelines are shared.\n\n\nBefore You Submit\n\n\nRe-check every frame to make sure no objects (including distant trucks or workers) were missed.\n\nAsk your lead if you are unsure—do not guess.",
+      "classes": [
+        {
+          "id": "106501a6c5",
+          "class_id": "0",
+          "name": "fire",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "We haven't received the reference images."
+        },
+        {
+          "id": "ecab0e5259",
+          "class_id": "1",
+          "name": "smoke",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "We haven't received the reference images."
+        },
+        {
+          "id": "0246b7bc7a",
+          "class_id": "2",
+          "name": "no_uniform",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [
+            {
+              "file": "0246b7bc7a_cb075d8_967a2aa3.png",
+              "desc": ""
+            },
+            {
+              "file": "0246b7bc7a_cb075d8_54b69eee.png",
+              "desc": ""
+            }
+          ],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "Persons wearing normal or casual clothes instead of the official uniform should be labelled as no_uniform."
+        },
+        {
+          "id": "241dd9c360",
+          "class_id": "3",
+          "name": "ppe_green",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [
+            {
+              "file": "241dd9c360_cb075d8_15dab914.png",
+              "desc": ""
+            },
+            {
+              "file": "241dd9c360_cb075d8_7a02ea36.png",
+              "desc": ""
+            }
+          ],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "Assign this class to persons wearing a green safety jacket/vest.\n\nUse this class for only for fully green outfits."
+        },
+        {
+          "id": "43ed15e792",
+          "class_id": "4",
+          "name": "ppe_orange",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [
+            {
+              "file": "43ed15e792_cb075d8_761285db.png",
+              "desc": ""
+            },
+            {
+              "file": "43ed15e792_cb075d8_5b1775ea.png",
+              "desc": ""
+            }
+          ],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "Assign this class to persons wearing an orange safety jacket/vest."
+        },
+        {
+          "id": "c9c42de7c7",
+          "class_id": "5",
+          "name": "ppe_black_green",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [
+            {
+              "file": "c9c42de7c7_cb075d8_444ca077.png",
+              "desc": ""
+            },
+            {
+              "file": "c9c42de7c7_cb075d8_9a68dced.png",
+              "desc": ""
+            }
+          ],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "Assign this class to workers wearing a black uniform with high-visibility green stripes or vest. \n"
+        },
+        {
+          "id": "7934e13781",
+          "class_id": "6",
+          "name": "shutter_open_without_truck",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [
+            {
+              "file": "7934e13781_cb075d8_59893c1f.png",
+              "desc": ""
+            }
+          ],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "Assign this class to loading dock doors when the shutter is raised and the bay is open. Make sure to draw the box around the entire open doorway frame."
+        },
+        {
+          "id": "77b54ed969",
+          "class_id": "7",
+          "name": "shutter_open_with_truck",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [
+            {
+              "file": "77b54ed969_cb075d8_3fc07788.png",
+              "desc": ""
+            }
+          ],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "Assign this class to the entire dock doorway when the shutter is open and a truck is visible at the bay\n\n"
+        },
+        {
+          "id": "9de8329ed9",
+          "class_id": "8",
+          "name": "shutter_close",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [
+            {
+              "file": "9de8329ed9_cb075d8_ebec794b.png",
+              "desc": ""
+            }
+          ],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "Assign this class to loading dock gates when the rolling shutter is completely pulled down and closed. Make sure to draw the box tightly around the closed shutter area from top to bottom."
+        },
+        {
+          "id": "d707b2aa3e",
+          "class_id": "9",
+          "name": "truck",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [
+            {
+              "file": "d707b2aa3e_cb075d8_909166d3.png",
+              "desc": ""
+            },
+            {
+              "file": "d707b2aa3e_cb075d8_e2249931.png",
+              "desc": ""
+            }
+          ],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "Assign this class tightly around every visible truck or container parked at or outside the loading bays. Make sure to also label any trucks that are partially visible or parked farther away in the background."
+        },
+        {
+          "id": "88a0834a52",
+          "class_id": "10",
+          "name": "ppe_harness",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [
+            {
+              "file": "88a0834a52_cb075d8_d8227a08.png",
+              "desc": ""
+            },
+            {
+              "file": "88a0834a52_cb075d8_1f49f16c.png",
+              "desc": ""
+            }
+          ],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "Label workers wearing safety harness straps over their shoulders. Draw the bounding box around the entire person wearing the harness"
+        },
+        {
+          "id": "bde1f9e7dc",
+          "class_id": "11",
+          "name": "ppe_yellow",
+          "sample": [],
+          "do": [],
+          "dont": [],
+          "do_note": "",
+          "dont_note": "",
+          "cb075d8": [
+            {
+              "file": "bde1f9e7dc_cb075d8_aeb77445.png",
+              "desc": ""
+            },
+            {
+              "file": "bde1f9e7dc_cb075d8_b4a80ae3.png",
+              "desc": ""
+            }
+          ],
+          "cb075d8_note": "",
+          "ca9651f": [],
+          "ca9651f_note": "Label workers wearing a yellow high-visibility vest."
+        }
+      ],
+      "columns": [
+        {
+          "key": "cb075d8",
+          "name": "IMAGE ONLY",
+          "tone": "orange",
+          "kind": "images"
+        },
+        {
+          "key": "ca9651f",
+          "name": "DESCRIPTION ONLY",
+          "tone": "purple",
+          "kind": "text"
+        }
+      ],
+      "classes_txt": "fire\nsmoke\nno_uniform\nppe_green\nppe_orange\nppe_black_green\nshutter_open_without_truck\nshutter_open_with_truck\nshutter_close\ntruck\nppe_harness\nppe_yellow",
+      "folders": []
+    },
+    {
+      "id": "51f6aa29",
+      "name": "LL",
+      "instructions": "# Before you start\n1. Pick your sheet (UBI, SBI ...) from the tabs at the bottom of the screen.\n2. Find the class in the table. The green column shows the correct way to draw the box. The red column shows common mistakes.\n3. Click any image to zoom in. Use the mouse wheel or the + / - buttons to zoom.\n\n# General rules\n- Draw the box tightly around the visible part of the object.\n- Annotate every object of the listed classes, even if it is small or partly hidden.\n- Never merge two objects into one box.\n- Use \"others\" only when no listed class fits.\n\n# Before you submit\n- Re-check every frame for missed objects.\n- Ask your lead if you are unsure. Do not guess.",
+      "classes": [
+        {
+          "id": "3bbb574cd3",
+          "class_id": "0",
+          "name": "Bill Violation",
+          "sample": [],
+          "do": [
+            {
+              "file": "3bbb574cd3_do_6b1a15e4.png",
+              "desc": "Detects instances where a product or transaction is processed without a bill being generated throughout the video. The CCTV footage highlights the activity for monitoring and verification "
+            }
+          ],
+          "dont": [
+            {
+              "file": "3bbb574cd3_dont_53801fa2.png",
+              "desc": "To identify transactions where no bill is generated. Transaction with successfully generated bills are considered safe and DO NOT require annotation"
+            }
+          ],
+          "do_note": "identify transaction without a generated bill and mark them as a violation. ",
+          "dont_note": "Avoid annotating transactions with successfully generated bills or unclear footage"
+        },
+        {
+          "id": "3f585a9a96",
+          "class_id": "1",
+          "name": "Cash Anomaly",
+          "sample": [],
+          "do": [
+            {
+              "file": "3f585a9a96_do_383d871b.png",
+              "desc": "Detects where a worker takes cash and hands it to another worker or leaves the premises without returning it to the designated cash area."
+            }
+          ],
+          "dont": [
+            {
+              "file": "3f585a9a96_dont_6754db2b.png",
+              "desc": "Detects when the cash box is open but no cash is removed."
+            }
+          ],
+          "do_note": "mark instances where cash is taken but not returned to its designated place.",
+          "dont_note": "Avoid annotating where cash is taken and properly returned or when no cash violation occurs. "
+        },
+        {
+          "id": "a6d3218972",
+          "class_id": "2",
+          "name": "POS Violation",
+          "sample": [],
+          "do": [
+            {
+              "file": "a6d3218972_do_55bc79c7.png",
+              "desc": "To identify when a customer's phone and a worker's phone come closer to each other"
+            }
+          ],
+          "dont": [
+            {
+              "file": "a6d3218972_dont_cdde4b6b.png",
+              "desc": "When two or more worker's phones are close to each other, it is considered normal and does NOT count as a POS Violation."
+            }
+          ],
+          "do_note": "Mark the movement when the customer's and worker's phones come close or make contact",
+          "dont_note": "- DON'T flag worker-to-worker phone proximity.\n- Only flag customer-to-worker phone proximity."
+        }
+      ],
+      "columns": [
+        {
+          "key": "do",
+          "name": "what NEED annotation",
+          "tone": "ok",
+          "kind": "full"
+        },
+        {
+          "key": "dont",
+          "name": "what DONT require annotation",
+          "tone": "no",
+          "kind": "full"
+        }
+      ],
+      "classes_txt": "",
+      "folders": []
+    },
+    {
+      "id": "0dd3da1e",
+      "name": "Ellenbarrie Kolkata alert",
+      "instructions": "# Before you start\n1. Pick your sheet (UBI, SBI ...) from the tabs at the bottom of the screen.\n2. Find the class in the table. The green column shows the correct way to draw the box. The red column shows common mistakes.\n3. Click any image to zoom in. Use the mouse wheel or the + / - buttons to zoom.\n\n# General rules\n- Draw the box tightly around the visible part of the object.\n- Annotate every object of the listed classes, even if it is small or partly hidden.\n- Never merge two objects into one box.\n- Use \"others\" only when no listed class fits.\n\n# Before you submit\n- Re-check every frame for missed objects.\n- Ask your lead if you are unsure. Do not guess.",
+      "classes": [
+        {
+          "id": "0219571fef",
+          "class_id": "0",
+          "name": "Intrusion Detected",
+          "sample": [],
+          "do": [
+            {
+              "file": "0219571fef_do_694ed2fb.png",
+              "desc": "A red bounding box appears around a person identified by the CCTV system as a suspicious individual. The box highlights the person's location in the video, making it easier for monitoring team to identify and track the detected activity. "
+            }
+          ],
+          "dont": [],
+          "do_note": "Purpose: To detect and annotate instances of unauthorized access or movement into restricted area.",
+          "dont_note": ""
+        },
+        {
+          "id": "7a75126717",
+          "class_id": "1",
+          "name": "Helmet Violation",
+          "sample": [],
+          "do": [
+            {
+              "file": "7a75126717_do_4abebc0b.png",
+              "desc": "A red bounding box appears around a person detected by the CCTV system as not wearing a helmet. It highlights the individual in the video and helps the monitoring team easily identify a potential helmt violation."
+            }
+          ],
+          "dont": [
+            {
+              "file": "7a75126717_dont_a2687f51.png",
+              "desc": "Sometimes CCTV mistakenly detects the customer as helmet violation. These are false detection and should not be annotated as violence."
+            },
+            {
+              "file": "7a75126717_dont_611f88f0.png",
+              "desc": "Sometimes CCTV mistakenly detect cylinder as helmets. These are false detection and should not be annotated as violence."
+            }
+          ],
+          "do_note": "Purpose: To monitor compliance with helmet safety requirements within the premises",
+          "dont_note": ""
+        }
+      ],
+      "columns": [
+        {
+          "key": "do",
+          "name": "How TO trigger alert",
+          "tone": "ok",
+          "kind": "full"
+        },
+        {
+          "key": "dont",
+          "name": "How NOT to trigger alerts",
+          "tone": "no",
+          "kind": "full"
+        }
+      ],
+      "classes_txt": "",
+      "folders": []
+    },
+    {
+      "id": "5c6ef512",
+      "name": "mahindra alert",
+      "instructions": "# Before you start\n1. Pick your sheet (UBI, SBI ...) from the tabs at the bottom of the screen.\n2. Find the class in the table. The green column shows the correct way to draw the box. The red column shows common mistakes.\n3. Click any image to zoom in. Use the mouse wheel or the + / - buttons to zoom.\n\n# General rules\n- Draw the box tightly around the visible part of the object.\n- Annotate every object of the listed classes, even if it is small or partly hidden.\n- Never merge two objects into one box.\n- Use \"others\" only when no listed class fits.\n\n# Before you submit\n- Re-check every frame for missed objects.\n- Ask your lead if you are unsure. Do not guess.",
+      "classes": [
+        {
+          "id": "7430263b1e",
+          "class_id": "0",
+          "name": "Huddling",
+          "sample": [],
+          "do": [
+            {
+              "file": "7430263b1e_do_b3107802.png",
+              "desc": "Group of three to four people talking with each other instead of working"
+            }
+          ],
+          "dont": [
+            {
+              "file": "7430263b1e_dont_31839b14.png",
+              "desc": ""
+            }
+          ],
+          "do_note": "",
+          "dont_note": ""
+        },
+        {
+          "id": "8b2c5d7dc9",
+          "class_id": "1",
+          "name": "Shutter open no truck",
+          "sample": [],
+          "do": [
+            {
+              "file": "8b2c5d7dc9_do_1d05d509.png",
+              "desc": "When the shutter is open but no truck is present near the loading or unloading area."
+            }
+          ],
+          "dont": [],
+          "do_note": "",
+          "dont_note": ""
+        },
+        {
+          "id": "4bfa76b24b",
+          "class_id": "2",
+          "name": "Truckside Intrusion",
+          "sample": [],
+          "do": [
+            {
+              "file": "4bfa76b24b_do_ee4f589a.png",
+              "desc": "Person should stand behind or near by the truck. \n"
+            }
+          ],
+          "dont": [
+            {
+              "file": "4bfa76b24b_dont_2a19e468.png",
+              "desc": "Person is standing far away from the truck"
+            }
+          ],
+          "do_note": "",
+          "dont_note": ""
+        },
+        {
+          "id": "e50d38c122",
+          "class_id": "3",
+          "name": "PPE violation",
+          "sample": [],
+          "do": [
+            {
+              "file": "e50d38c122_do_6ca6bed5.png",
+              "desc": "Bounding box is on Person without ppe kit\n"
+            }
+          ],
+          "dont": [
+            {
+              "file": "e50d38c122_dont_fe58d03e.png",
+              "desc": "Bounding box is on Person with ppe kit"
+            }
+          ],
+          "do_note": "",
+          "dont_note": ""
+        },
+        {
+          "id": "3b307c44ef",
+          "class_id": "4",
+          "name": "Truck Timeline",
+          "sample": [],
+          "do": [
+            {
+              "file": "3b307c44ef_do_a6a55408.png",
+              "desc": "The loading/unloading time should be more than 15min\n"
+            }
+          ],
+          "dont": [
+            {
+              "file": "3b307c44ef_dont_1c823b7f.png",
+              "desc": "Truck is not there in both the images and loading/unloading time is less than 15min"
+            },
+            {
+              "file": "3b307c44ef_dont_82340dcf.png",
+              "desc": "Truck is still there in truck out image."
+            }
+          ],
+          "do_note": "",
+          "dont_note": ""
+        },
+        {
+          "id": "a9e42614e4",
+          "class_id": "5",
+          "name": "Box_damage",
+          "sample": [],
+          "do": [
+            {
+              "file": "a9e42614e4_do_ec7163d6.png",
+              "desc": "employees throwing the boxes &\nwhite large bags containing boxes"
+            }
+          ],
+          "dont": [
+            {
+              "file": "a9e42614e4_dont_36d52653.png",
+              "desc": "employees sliding the large bags or pickup he box and shifting to other location ."
+            }
+          ],
+          "do_note": "",
+          "dont_note": ""
+        },
+        {
+          "id": "0b78aa17c7",
+          "class_id": "6",
+          "name": "Box_Pilferege",
+          "sample": [],
+          "do": [],
+          "dont": [
+            {
+              "file": "0b78aa17c7_dont_851c055e.png",
+              "desc": "if boxes or items are not stoled."
+            }
+          ],
+          "do_note": "if person is stolen something from the package or carton box",
+          "dont_note": ""
+        },
+        {
+          "id": "c703c612c4",
+          "class_id": "7",
+          "name": "Fire_detected",
+          "sample": [],
+          "do": [
+            {
+              "file": "c703c612c4_do_288b8faa.png",
+              "desc": "if fire is detected."
+            }
+          ],
+          "dont": [
+            {
+              "file": "c703c612c4_dont_34abc4e9.png",
+              "desc": "fire detected but its actually not a fire."
+            }
+          ],
+          "do_note": "",
+          "dont_note": ""
+        },
+        {
+          "id": "4ec74c8f3a",
+          "class_id": "8",
+          "name": "fire_exit_door_open",
+          "sample": [],
+          "do": [
+            {
+              "file": "4ec74c8f3a_do_d52a5cd2.png",
+              "desc": "if door is open mark as true."
+            }
+          ],
+          "dont": [
+            {
+              "file": "4ec74c8f3a_dont_c5944863.png",
+              "desc": "detected false object."
+            }
+          ],
+          "do_note": "",
+          "dont_note": ""
+        },
+        {
+          "id": "ac70e552f5",
+          "class_id": "9",
+          "name": "Person Intrusion",
+          "sample": [],
+          "do": [],
+          "dont": [
+            {
+              "file": "ac70e552f5_dont_19f028d4.png",
+              "desc": "different person on right side"
+            }
+          ],
+          "do_note": "In the left box person should be on the road and in the right box same person should be on the platform\n",
+          "dont_note": ""
+        }
+      ],
+      "columns": [
+        {
+          "key": "do",
+          "name": "How to trigger alert",
+          "tone": "ok",
+          "kind": "full"
+        },
+        {
+          "key": "dont",
+          "name": "How to not trigger alert",
+          "tone": "no",
+          "kind": "full"
+        }
+      ],
+      "classes_txt": "",
+      "folders": []
+    }
+  ]
+}
